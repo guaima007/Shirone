@@ -226,6 +226,7 @@ const archivedPosts = [
   ['power-amplifiers', 'bjt-power-dissipation'],
   ['dc-power', 'rectifier-capacitor-filter'],
   ['combinational-logic', 'combinational-logic-static-hazard'],
+  ['sequential-logic', '74ls161-counter-frequency-divider'],
   ['pulse-waveforms', 'schmitt-trigger-555-triangle-wave'],
   ['digital-to-analog', 'two-stage-weighted-resistor-dac'],
 ];
@@ -236,6 +237,13 @@ for (const [chapter, slug] of archivedPosts) {
     throw Error(`The article ${slug} is missing from its chapter ${chapter}`);
   }
 }
+const dividerSlug = '74ls161-counter-frequency-divider';
+const dividerPage = read('dist/posts/' + dividerSlug + '/index.html');
+for (const marker of ['/blog/circuits/#sequential-logic', '<table', '74ls161-divider-connections.webp', 'mod4-divide-by-8.webp', '248', '496']) {
+  if (!dividerPage.includes(marker)) throw Error('Missing divider article content: ' + marker);
+}
+if (!read('dist/blog/index.html').includes('/blog/circuits/')) throw Error('Missing blog navigation to the circuit archive');
+console.log('Verified blog navigation, sequential logic chapter, divider article, state table and both diagrams.');
 rmSync('shirone-output',{recursive:true,force:true});
 renameSync(dist,'shirone-output');
 console.log('Verified Shirone blog, circuit chapters, article routes, feeds, portal and 107 exam assets.');
