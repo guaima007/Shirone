@@ -223,6 +223,7 @@ if(!read('dist/blog/index.html').includes('Fisheries'))throw Error('Blog content
 const circuitsArchive = read('dist/blog/circuits/index.html');
 const archivedPosts = [
   ['basic-amplifiers', 'darlington-input-resistance'],
+  ['basic-amplifiers', 'common-emitter-resistor-bandwidth'],
   ['power-amplifiers', 'bjt-power-dissipation'],
   ['dc-power', 'rectifier-capacitor-filter'],
   ['combinational-logic', 'combinational-logic-static-hazard'],
