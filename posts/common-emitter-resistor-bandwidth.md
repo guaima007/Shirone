@@ -23,7 +23,7 @@ A_v \approx -\frac{R_C\parallel R_L}{r_e+R_E},
 \qquad r_e\approx\frac{26\,\mathrm{mV}}{I_E}\quad\text{（室温）}.
 $$
 
-其中 $I_E$ 为静态射极电流。分母增大，所以 $|A_v|$ 下降。 [乔治华盛顿大学《共射放大器设计》](https://www2.seas.gwu.edu/~ece20/spring15/labs/tutorials/ECE_2115_Tutorial_5_Designing_a_Common_Emitter_Amplifier.pdf)
+其中 $I_E$ 为静态射极电流。分母增大，所以 $|A_v|$ 下降。 [科罗拉多大学博尔德分校《分立器件放大器实验》](https://physicslabs.colorado.edu/courses/phys-3330/lab-guides/lab8/)
 
 ## 频带为什么通常会变宽？
 
