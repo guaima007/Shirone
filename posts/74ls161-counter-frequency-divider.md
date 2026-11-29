@@ -10,6 +10,10 @@ lang: zh-CN
 
 [数模电归档 · 数电 · 时序逻辑电路](/blog/circuits/#sequential-logic)
 
+## 原题
+
+![第七题原图，含两片 74LS161 的级联接线、功能表和两问：判断计数器的进制，并添加器件构成 2N 分频器。](/images/posts/circuit-diagrams/74ls161-original-question.webp)
+
 ## 第一问：两片 74LS161 构成几进制？
 
 两片共用原时钟 $CP$。低四位的 $EP=ET=1$，每拍加一。低四位为 $1111$ 时，低位进位 $C_L=1$，使高位的 $EP$、$ET$ 同时有效。例如从十六进制 $0\mathrm{F}$ 数到 $10$ 时，两片在**同一个上升沿**分别变成 $0000$ 和 $0001$。
