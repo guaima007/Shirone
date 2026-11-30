@@ -1,0 +1,277 @@
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const themeRevision = 'ab978f122de0d552f7302f6ccf88489402263c6a';
+const live = 'https://mizuki-jp28i3ybw-guaima007s-projects.vercel.app';
+const domain = 'https://www.ymhzone.xyz';
+const workspace = mkdtempSync('shirone-work-');
+const theme = join(workspace,'theme');
+const siteContent = 'site-content';
+const run = (command,args,cwd) => execFileSync(command,args,{cwd,stdio:'inherit',env:{...process.env, GIT_TERMINAL_PROMPT:'0'}});
+function checkout(dir, repo, sha) {
+  mkdirSync(dir);
+  run('git',['init','-q'],dir);
+  run('git',['fetch','--depth=1','https://github.com/'+repo+'.git',sha],dir);
+  run('git',['checkout','-q','--detach','FETCH_HEAD'],dir);
+}
+checkout(theme,'LyraVoid/Shirone',themeRevision);
+
+const read = relative => readFileSync(join(theme,relative),'utf8');
+function write(relative,data) {
+  const destination=join(theme,relative);
+  mkdirSync(dirname(destination),{recursive:true});
+  writeFileSync(destination,data);
+}
+function edit(file,before,after) {
+  const original=read(file);
+  if(!original.includes(before))throw Error('Expected upstream setting in '+file+': '+before);
+  write(file,original.replace(before,after));
+}
+function copy(path) {
+  const dest=join(theme,path);
+  const source=join(siteContent,path);
+  if(!existsSync(source))throw Error('Missing site content '+path);
+  mkdirSync(dirname(dest),{recursive:true});
+  cpSync(source,dest,{recursive:true});
+}
+for(const section of ['posts','spec','series','moments']) {
+  const directory=join(theme,'src/content',section);
+  rmSync(directory,{recursive:true,force:true});
+  mkdirSync(directory,{recursive:true});
+}
+for(const path of ['src/content/posts','src/content/spec','src/data/friends.ts','public/images/posts','public/images/device','public/assets/images/avatar.webp','public/favicon']) copy(path);
+for (const filename of readdirSync('posts').filter(name => name.endsWith('.md'))) {
+  write(join('src/content/posts', filename), readFileSync(join('posts', filename)));
+}
+const figureDirectory = 'images/posts/circuit-diagrams';
+const figures = readdirSync('figures').filter(name => /\.(webp|svg)$/.test(name));
+for (const filename of figures) {
+  write(join('public', figureDirectory, filename), readFileSync(join('figures', filename)));
+}
+edit('src/content/posts/fisheries-esp32-2026.md','licenseName: "保留权利，详见文末"','license:\n  name: "保留权利，详见文末"\n  url: ""');
+
+const config='src/config/siteConfig.ts';
+edit(config,'site: "https://shirone.mysqil.com/"','site: "https://www.ymhzone.xyz/"');
+edit(config,'title: "Shirone"','title: "領域展開"');
+edit(config,'subtitle: "A Material 3 anime blog"','subtitle: "呪術廻戦 · 术式的尽头是觉悟"');
+edit(config,'lang: "en"','lang: "zh_CN"');
+edit(config,'hue: 315','hue: 70');
+edit(config,'["assets/images/banner/desktop/1.webp"]','["/assets/portal/gojo.webp"]');
+edit(config,'["assets/images/banner/mobile/1.webp"]','["/assets/portal/gojo-mobile.webp"]');
+edit(config,'title: "Shirone"','title: "領域展開"');
+const siteConfig=read(config);
+const captionStart=siteConfig.indexOf('subtitle: [', siteConfig.indexOf('homeText:'));
+const captionEnd=siteConfig.indexOf('],',captionStart);
+if(captionStart<0||captionEnd<0)throw Error('Banner copy not found');
+write(config,siteConfig.slice(0,captionStart)+'subtitle: ["项目笔记与考研复习"'+siteConfig.slice(captionEnd));
+edit(config,'{ src: "/logo/icon.webp" }','{ src: "/favicon/favicon.ico" }');
+
+write('src/config/profileConfig.ts',`import type { ProfileConfig } from "@/types/config";
+import { withUserConfig } from "../utils/config-overlay.ts";
+export const profileConfig: ProfileConfig = withUserConfig("profile", {
+  avatar: "/assets/images/avatar.webp",
+  name: "杨洺惠泽",
+  bio: "呪術師として、最強を目指す",
+  links: [{name:"GitHub",icon:"fa7-brands:github",url:"https://github.com/guaima007"}],
+});
+`);
+edit('src/config/integrationsConfig.ts', "ignore: ['a[href=\"#\"]'],", "ignore: ['a[href=\"#\"]', 'a[href=\"/\"]', 'a[href=\"/828/\"]'],");
+const topBar = 'src/components/organisms/TopAppBar.astro';
+edit(topBar, 'class="shrink-0 lg:!hidden"', 'class="shrink-0 min-[70rem]:!hidden"');
+edit(topBar, 'class="group flex h-10 items-center', 'class="group flex h-10 shrink-0 items-center');
+edit(
+  topBar,
+  '"top-app-bar__nav hidden h-full items-center gap-1 lg:flex", siteConfig.topAppBar.contentAlign === "center" ? "lg:absolute lg:left-1/2 lg:-translate-x-1/2" : "ml-4"',
+  '"top-app-bar__nav hidden h-full flex-1 items-center gap-0.5 min-[70rem]:flex", siteConfig.topAppBar.contentAlign === "center" ? "justify-center" : "ml-4"',
+);
+edit(topBar, '<div class="flex-1"></div>', '<div class="flex-1 min-[70rem]:hidden"></div>');
+edit(topBar, 'const active = (link.dataset.navKey || "") === pageKey;', 'const active = pageKey !== "" && link.dataset.navKey === pageKey;');
+edit(topBar, '.top-app-bar__nav-group {\n\t\tposition: relative;\n\t}', `.top-app-bar__nav-group {
+		position: relative;
+		flex: none;
+	}
+
+	.top-app-bar__nav-link {
+		white-space: nowrap;
+		padding-inline: 0.5rem;
+	}
+
+	/* Keep the full link labels visible before there is room for their icons. */
+	@media (width < 80rem) {
+		.top-app-bar__nav-link > :global(svg:first-child) {
+			display: none;
+		}
+	}`);
+const navUtils = 'src/utils/nav-utils.ts';
+edit(navUtils, 'if (pathname === "/") return "home";', `if (pathname === "/") return "portal";
+	if (pathname === "/blog/circuits") return "circuits";
+	if (pathname === "/blog" || /^\\/blog\\/\\d+$/.test(pathname)) return "home";`);
+const nav='src/config/navBarConfig.ts';
+const navCode=read(nav), begin=navCode.indexOf('const defaultNavBarConfig:');
+const end=navCode.indexOf('\n};',begin);
+if(begin<0||end<0)throw Error('Missing Shirone navbar config');
+write(nav,navCode.slice(0,begin)+`const defaultNavBarConfig: NavBarConfig = {
+  links: [
+    {name:"博客",url:"/blog/",icon:"material-symbols:home-outline-rounded",pageKey:"home"},
+    LinkPresets.Archive,
+    {name:"数模电归档",url:"/blog/circuits/",icon:"material-symbols:archive-outline-rounded",pageKey:"circuits"},
+    {name:"专业课错题导出",url:"/828/",icon:"material-symbols:menu-book-outline"},
+    {name:"数学错题导出",url:"https://880.ymhzone.xyz/",icon:"material-symbols:picture-as-pdf-outline",external:true},
+    LinkPresets.Friends,
+    LinkPresets.Devices,
+    LinkPresets.About,
+    {name:"网站导航",url:"/",icon:"material-symbols:apps-rounded",pageKey:"portal"},
+    {...LinkPresets.GitHub,url:"https://github.com/guaima007"},
+  ],`+navCode.slice(end));
+for(const feature of ['anime','albums','compass','moments','games','projects','series','skills','timeline','announcement','comment','umami','music']) {
+  const file='src/config/'+feature+'Config.ts';
+  if(existsSync(join(theme,file)))write(file,read(file).replace(/\benable:\s*true,/, 'enable: false,'));
+}
+const deviceSource=readFileSync(join(siteContent,'src/data/devices.ts'),'utf8');
+const categories=[['手机','phone','Apple'],['平板','tablet','HUAWEI'],['相机','camera',null]];
+const deviceData=[];
+for(const [label,category,brand] of categories){
+  const body=deviceSource.split(label+': [')[1]?.split('],')[0];
+  if(!body)throw Error('Missing devices '+label);
+  for(const match of body.matchAll(/\{([^}]+)\}/g)){
+    const entries=Object.fromEntries([...match[1].matchAll(/(\w+): "([^"]*)"/g)].map(row=>[row[1],row[2]]));
+    deviceData.push({...entries,id:entries.image.split('/').pop().replace(/\.webp$/,''),category,brand:brand||entries.name.split(' ')[0],status:'active'});
+  }
+}
+if(deviceData.length!==4)throw Error('Device migration mismatch');
+write('src/data/devices.ts','import type {DeviceItem} from "@/types/devicesConfig";\nexport const devicesData: DeviceItem[] = '+JSON.stringify(deviceData,null,2)+';\nexport function getDevicesList(): DeviceItem[] { return devicesData; }\n');
+const devices='src/config/devicesConfig.ts', dc=read(devices);
+write(devices,dc.replace(/categories: \[[\s\S]*?\n\t\],/,'categories: '+JSON.stringify(categories.map(([label,key])=>({label,key})))+','));
+
+const originalPage='src/pages/[...page].astro', blogPage='src/pages/blog/[...page].astro';
+write(blogPage,read(originalPage)
+  .replace('"../layouts/MainGridLayout.astro"','"@layouts/MainGridLayout.astro"')
+  .replace('"../utils/content-utils"','"@utils/content-utils"'));
+rmSync(join(theme,originalPage));
+edit('src/integration/index.ts','sitemap({','sitemap({\n          customPages: ["https://www.ymhzone.xyz/"],');
+
+write('src/pages/blog/circuits.astro',readFileSync('circuits.astro'));
+
+const requestOptions = {signal:AbortSignal.timeout(20000)};
+async function retrieve(path) {
+  let lastError;
+  for(let attempt=0;attempt<3;attempt++) {
+    for(const origin of [live,domain]) try {
+      const options={...requestOptions,signal:AbortSignal.timeout(20000),redirect:'manual',headers:{}};
+      if(origin===live&&process.env.VERCEL_OIDC_TOKEN)options.headers['x-vercel-trusted-oidc-idp-token']=process.env.VERCEL_OIDC_TOKEN;
+      const response=await fetch(new URL(path,origin),options);
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const data=Buffer.from(await response.arrayBuffer());
+      if(path.endsWith('.webp') && !(data.toString('ascii',0,4)==='RIFF'&&data.toString('ascii',8,12)==='WEBP'))throw Error('Invalid WebP');
+      if(path.endsWith('.svg')&&!data.toString('utf8').includes('<svg'))throw Error('Invalid SVG');
+      if(/\.(?:js|css|json)$/.test(path)&&data.toString('utf8',0,50).match(/^\s*<!?html/i))throw Error('Unexpected HTML');
+      return data;
+    }catch(error){lastError=error}
+    await delay(300*(attempt+1));
+  }
+  throw Error(path+' '+lastError.message);
+}
+const publishedPortal=(await retrieve('/')).toString('utf8');
+if(!publishedPortal.includes('专业课错题导出')||!publishedPortal.includes('数学错题导出')||publishedPortal.includes('/politics/'))throw Error('Unexpected portal revision');
+const portalPaths=new Set(Array.from(publishedPortal.matchAll(/(?:src|href)="(\/(?:assets\/portal\/|_astro\/|favicon\/)[^"?#]+)"/g),m=>m[1]));
+portalPaths.add('/assets/portal/gojo-mobile.webp');
+portalPaths.add('/assets/portal/gojo.webp');
+const downloaded=new Set();
+async function keepAsset(path) {
+  if(downloaded.has(path))return;
+  downloaded.add(path);
+  const bytes=await retrieve(path);
+  write('public'+path,bytes);
+  if(path.endsWith('.css')||path.endsWith('.js')) {
+    const text=bytes.toString('utf8');
+    const links=path.endsWith('.css')
+      ? [...text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)].map(m=>m[1])
+      : [...text.matchAll(/["']((?:\.\.?\/|\/_astro\/|\/assets\/portal\/)[^"'\s]+\.(?:css|m?js|webp))["']/g)].map(m=>m[1]);
+    await Promise.all(links.filter(ref=>ref.startsWith('/')||ref.startsWith('.')||/^\w[^:/]*\.(?:woff2|woff|ttf)$/.test(ref)).map(ref=>new URL(ref,domain+path).pathname)
+      .filter(p=>p.startsWith('/_astro/')||p.startsWith('/assets/portal/')).map(keepAsset));
+  }
+}
+await Promise.all([...portalPaths].map(keepAsset));
+const examPaths=['index.html','app.js','style.css','export-pdf.js','catalog.json','seal.svg','hall.svg'].map(name=>'/828/'+name);
+const examIndex=(await retrieve('/828/')).toString('utf8');
+if(examIndex.includes('打开本机原卷')||!examIndex.includes('专业课错题本'))throw Error('Expected online 828');
+write('public/828/index.html',examIndex);
+await Promise.all(examPaths.filter(p=>!p.endsWith('index.html')).map(keepAsset));
+const catalog=JSON.parse(read('public/828/catalog.json'));
+const media=[...new Set(catalog.flatMap(row=>[...row.q,...(row.a||[])].map(crop=>crop[0])))];
+if(catalog.length!==222||media.length!==107)throw Error('Incomplete 828 catalog');
+for(let i=0;i<media.length;i+=12)await Promise.all(media.slice(i,i+12).map(p=>keepAsset('/828/media/'+String(p).padStart(3,'0')+'.webp')));
+
+edit('package.json','npx pagefind --site dist','pnpm exec pagefind --site dist');
+run('npx',['--yes','--package=node@26.13.0','--package=pnpm@11.28.2','-c','node -v && pnpm --version && pnpm install --frozen-lockfile && pnpm exec astro check && pnpm build'],theme);
+const dist=join(theme,'dist');
+// The feed lists the same published posts as the blog, including posts on later pages.
+const feed = read('dist/rss.xml').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, '');
+const postCount = [...feed.matchAll(/<item(?:\s[^>]*)?>/g)].length;
+const blogSummary = /(<strong>进入博客<\/strong>\s*<small>)[^<]*(<\/small>)/;
+if (!blogSummary.test(publishedPortal)) throw Error('Missing blog entry summary in portal');
+write('dist/index.html', publishedPortal.replace(blogSummary, (_, start, end) =>
+  start + postCount + ' 篇文章 · 项目笔记与数模电复习' + end
+));
+const required=['blog/index.html','blog/circuits/index.html','archive/index.html','about/index.html','friends/index.html','devices/index.html','rss.xml','828/index.html','828/media/095.webp',...readdirSync(join(theme,'src/content/posts')).filter(n=>n.endsWith('.md')).map(n=>'posts/'+n.slice(0,-3)+'/index.html')];
+required.push(...figures.map(filename => join(figureDirectory, filename)));
+for(const file of required)if(!existsSync(join(dist,file)))throw Error('Missing published route: '+file);
+if(existsSync(join(dist,'politics'))||existsSync(join(dist,'assets/politics')))throw Error('Politics route unexpectedly restored');
+if(!read('dist/blog/index.html').includes('Fisheries'))throw Error('Blog content not applied');
+const circuitsArchive = read('dist/blog/circuits/index.html');
+const decoderPage = read('dist/posts/74ls139-decoder-logic/index.html');
+for (const marker of ['/blog/circuits/#combinational-logic', '74ls139-two-gates.svg', '74ls139-three-gates.svg', '门数核验']) {
+  if (!decoderPage.includes(marker)) throw Error('Missing 74LS139 article content: ' + marker);
+}
+const decoderTables = decoderPage.match(/<table\b[^>]*>[\s\S]*?<\/table>/g) ?? [];
+for (const [heading, rows] of [['最小项', 9], ['组选', 3]]) {
+  if (!decoderTables.some(table => table.includes(heading) && (table.match(/<tr\b/g) ?? []).length === rows)) {
+    throw Error('Missing 74LS139 table or rows: ' + heading);
+  }
+}
+const decoderDisplays = (decoderPage.match(/class="katex-display"/g) ?? []).length;
+const decoderMathError = decoderPage.match(/class="katex-error"[^>]*>/)?.[0];
+if (decoderDisplays !== 4 || decoderMathError) {
+  throw Error('74LS139 HTML: display equations=' + decoderDisplays +
+    ', math error=' + (decoderMathError ?? 'none'));
+}
+console.log('Verified 74LS139 article, two schematics, two tables and four display equations.');
+const archivedPosts = [
+  ['integrated-op-amps', 'op-amp-linear-nonlinear'],
+  ['basic-amplifiers', 'darlington-input-resistance'],
+  ['basic-amplifiers', 'common-emitter-resistor-bandwidth'],
+  ['power-amplifiers', 'bjt-power-dissipation'],
+  ['dc-power', 'rectifier-capacitor-filter'],
+  ['combinational-logic', 'combinational-logic-static-hazard'],
+  ['combinational-logic', '74ls139-decoder-logic'],
+  ['sequential-logic', '74ls161-counter-frequency-divider'],
+  ['pulse-waveforms', 'schmitt-trigger-555-triangle-wave'],
+  ['digital-to-analog', 'two-stage-weighted-resistor-dac'],
+];
+for (const [chapter, slug] of archivedPosts) {
+  const chapterStart = circuitsArchive.indexOf(`id="${chapter}"`);
+  const chapterEnd = circuitsArchive.indexOf('</section>', chapterStart);
+  if (chapterStart < 0 || chapterEnd < 0 || !circuitsArchive.slice(chapterStart, chapterEnd).includes(`/posts/${slug}/`)) {
+    throw Error(`The article ${slug} is missing from its chapter ${chapter}`);
+  }
+}
+const dividerSlug = '74ls161-counter-frequency-divider';
+const opAmpPage = read('dist/posts/op-amp-linear-nonlinear/index.html');
+if (!opAmpPage.includes('/blog/circuits/#integrated-op-amps') ||
+    !opAmpPage.includes('虚断仍然成立') ||
+    (opAmpPage.match(/class="katex-display"/g) ?? []).length !== 4 ||
+    opAmpPage.includes('class="katex-error"')) {
+  throw Error('Op-amp article is missing its chapter link, answer or four rendered display equations');
+}
+console.log('Verified op-amp answer, four rendered equations and circuit archive chapter links.');
+const dividerPage = read('dist/posts/' + dividerSlug + '/index.html');
+for (const marker of ['/blog/circuits/#sequential-logic', '<table', '74ls161-divider-connections.webp', 'mod4-divide-by-8.webp', '248', '496']) {
+  if (!dividerPage.includes(marker)) throw Error('Missing divider article content: ' + marker);
+}
+if (!read('dist/blog/index.html').includes('/blog/circuits/')) throw Error('Missing blog navigation to the circuit archive');
+console.log('Verified blog navigation, sequential logic chapter, divider article, state table and both diagrams.');
+rmSync('shirone-output',{recursive:true,force:true});
+renameSync(dist,'shirone-output');
+console.log('Verified Shirone blog, circuit chapters, article routes, feeds, portal and 107 exam assets.');

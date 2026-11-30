@@ -1,0 +1,51 @@
+---
+import ArchivePanel from "@components/organisms/ArchivePanel.svelte";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { getSortedPostsList } from "@utils/content-utils";
+import { getPostUrlBySlug } from "@utils/url-utils";
+
+const group = "数模电归档";
+const subjects = new Set(["数模电", "模数电", "数电", "模电", "数字电路", "模拟电路", "数字电子技术", "模拟电子技术", "数字电子技术基础", "模拟电子技术基础", "电子技术基础"]);
+const posts = (await getSortedPostsList()).filter(post =>
+  [post.data.category, ...post.data.tags].some(value => typeof value === "string" && subjects.has(value.trim()))
+);
+const chapters = [
+  { id: "basic-amplifiers", subject: "模电", name: "基本放大电路" },
+  { id: "integrated-op-amps", subject: "模电", name: "集成运算放大器" },
+  { id: "power-amplifiers", subject: "模电", name: "功率放大电路" },
+  { id: "dc-power", subject: "模电", name: "直流电源" },
+  { id: "combinational-logic", subject: "数电", name: "组合逻辑电路" },
+  { id: "sequential-logic", subject: "数电", name: "时序逻辑电路" },
+  { id: "pulse-waveforms", subject: "数电", name: "脉冲波形的产生与整形" },
+  { id: "digital-to-analog", subject: "数电", name: "数模转换" },
+];
+const belongsToChapter = (post: (typeof posts)[number], chapter: (typeof chapters)[number]) =>
+  post.data.category === chapter.subject && post.data.tags.includes(chapter.name);
+const chapterGroups = chapters.map(chapter => ({
+  ...chapter,
+  posts: posts.filter(post => belongsToChapter(post, chapter)),
+}));
+const otherPosts = posts.filter(post => !chapters.some(chapter => belongsToChapter(post, chapter)));
+---
+<MainGridLayout title={group} description={group} page="archive">
+  <section class="card-base px-6 py-5">
+    <h1 class="text-2xl font-bold">{group}</h1>
+    <a class="mt-2 inline-block underline" href="/828/" data-no-swup>打开 828 专业课错题本 ↗</a>
+  </section>
+  {chapterGroups.filter(chapter => chapter.posts.length > 0).map(chapter => (
+    <section id={chapter.id} aria-labelledby={`${chapter.id}-heading`} class="card-base mt-4 scroll-mt-24 px-6 py-5">
+      <h2 id={`${chapter.id}-heading`} class="text-xl font-bold">{chapter.subject} · {chapter.name}</h2>
+      <ul class="mt-4 grid gap-4">
+        {chapter.posts.map(post => (
+          <li>
+            <a class="font-semibold underline-offset-4 hover:underline" href={post.url ?? getPostUrlBySlug(post.slug)}>
+              {post.data.title}
+            </a>
+            {post.data.description && <p class="mt-1 text-sm opacity-75">{post.data.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  {otherPosts.length > 0 && <ArchivePanel sortedPosts={otherPosts} client:visible />}
+</MainGridLayout>

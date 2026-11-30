@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 510" width="780" height="510" role="img" aria-labelledby="title desc">
+  <title id="title">三门扩展为 3–8 译码器</title>
+  <desc id="desc">第一组由 A 使能，第二组由 A 经与非门反相后使能，地址共用 B、C。A、11、10 脚接第一个与非门，7、11、10、9 脚接第二个。</desc>
+  <style>
+    text { font-family: "Segoe UI","Microsoft YaHei",sans-serif; fill: #152f3d }
+    .title { font-size: 23px; font-weight: 700 }
+    .note { font-size: 16px; fill: #425866 }
+    .pin { font-size: 17px }
+    .signal { font-size: 19px; font-weight: 650 }
+    .group { font-size: 15px; font-weight: 700; fill: #145a63 }
+    .wire { fill: none; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <rect width="780" height="510" rx="12" fill="#fbfcfa"/>
+
+  <text x="23" y="34" class="title" text-anchor="start">双 2–4 扩展为 3–8</text>
+  <text x="23" y="61" class="note" text-anchor="start">74LS139（D / N 封装）　16 脚接 +5 V，8 脚接地</text>
+  <rect x="190" y="88" width="198" height="147" rx="7" fill="#e8f2f0" stroke="#337079" stroke-width="2"/>
+  <text x="203" y="104" class="group" text-anchor="start">译码器 Ⅰ</text>
+  <text x="201" y="128" class="pin" text-anchor="start">1 · 1G̅</text>
+  <text x="201" y="161" class="pin" text-anchor="start">3 · 1B</text>
+  <text x="201" y="194" class="pin" text-anchor="start">2 · 1A</text>
+  <text x="377" y="128" class="pin" text-anchor="end">1Y₀ · 4</text>
+  <text x="377" y="161" class="pin" text-anchor="end">1Y₁ · 5</text>
+  <text x="377" y="194" class="pin" text-anchor="end">1Y₂ · 6</text>
+  <text x="377" y="227" class="pin" text-anchor="end">1Y₃ · 7</text>
+  <rect x="190" y="292" width="198" height="147" rx="7" fill="#e8f2f0" stroke="#337079" stroke-width="2"/>
+  <text x="203" y="308" class="group" text-anchor="start">译码器 Ⅱ</text>
+  <text x="201" y="332" class="pin" text-anchor="start">15 · 2G̅</text>
+  <text x="201" y="365" class="pin" text-anchor="start">13 · 2B</text>
+  <text x="201" y="398" class="pin" text-anchor="start">14 · 2A</text>
+  <text x="377" y="332" class="pin" text-anchor="end">2Y₀ · 12</text>
+  <text x="377" y="365" class="pin" text-anchor="end">2Y₁ · 11</text>
+  <text x="377" y="398" class="pin" text-anchor="end">2Y₂ · 10</text>
+  <text x="377" y="431" class="pin" text-anchor="end">2Y₃ · 9</text>
+  <text x="165" y="128" class="signal" text-anchor="end">A</text>
+  <path class="wire" d="M172 122 H190" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M172 122 H190" stroke="#305c68" stroke-width="2.4"/>
+  <text x="165" y="161" class="signal" text-anchor="end">B</text>
+  <path class="wire" d="M172 155 H190" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M172 155 H190" stroke="#305c68" stroke-width="2.4"/>
+  <text x="165" y="194" class="signal" text-anchor="end">C</text>
+  <path class="wire" d="M172 188 H190" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M172 188 H190" stroke="#305c68" stroke-width="2.4"/>
+  <text x="165" y="365" class="signal" text-anchor="end">B</text>
+  <path class="wire" d="M172 359 H190" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M172 359 H190" stroke="#305c68" stroke-width="2.4"/>
+  <text x="165" y="398" class="signal" text-anchor="end">C</text>
+  <path class="wire" d="M172 392 H190" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M172 392 H190" stroke="#305c68" stroke-width="2.4"/>
+  <text x="20" y="332" class="signal" text-anchor="start">A</text>
+  <path class="wire" d="M38 326 H55 V317 H76" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M38 326 H55 V317 H76" stroke="#305c68" stroke-width="2.4"/>
+  <path class="wire" d="M55 326 V335 H76" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M55 326 V335 H76" stroke="#305c68" stroke-width="2.4"/>
+  <circle cx="55" cy="326" r="3.5" fill="#305c68"/>
+  <path d="M76 310 h11 a16 16 0 0 1 0 32 h-11 z" fill="#fff2de" stroke="#84531e" stroke-width="2"/>
+  <circle cx="108" cy="326" r="5" fill="white" stroke="#84531e" stroke-width="2"/>
+  <path class="wire" d="M113 326 H190" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M113 326 H190" stroke="#305c68" stroke-width="2.4"/>
+  <text x="139" y="316" class="signal" text-anchor="start">Ā</text>
+  <path class="wire" d="M388 122 H445" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 122 H445" stroke="#305c68" stroke-width="2.4"/>
+  <text x="397" y="116" class="pin" text-anchor="start">m̅₀</text>
+  <path class="wire" d="M388 155 H445" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 155 H445" stroke="#305c68" stroke-width="2.4"/>
+  <text x="397" y="149" class="pin" text-anchor="start">m̅₁</text>
+  <path class="wire" d="M388 188 H445" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 188 H445" stroke="#305c68" stroke-width="2.4"/>
+  <text x="397" y="182" class="pin" text-anchor="start">m̅₂</text>
+  <text x="397" y="215" class="pin" text-anchor="start">m̅₃</text>
+  <path class="wire" d="M388 326 H445" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 326 H445" stroke="#305c68" stroke-width="2.4"/>
+  <text x="397" y="320" class="pin" text-anchor="start">m̅₄</text>
+  <text x="397" y="353" class="pin" text-anchor="start">m̅₅</text>
+  <text x="397" y="386" class="pin" text-anchor="start">m̅₆</text>
+  <text x="397" y="419" class="pin" text-anchor="start">m̅₇</text>
+  <path class="wire" d="M388 221 H550 V414 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 221 H550 V414 H619" stroke="#305c68" stroke-width="2.4"/>
+  <path class="wire" d="M388 359 H480 V284 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 359 H480 V284 H619" stroke="#305c68" stroke-width="2.4"/>
+  <path class="wire" d="M480 359 V430 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M480 359 V430 H619" stroke="#305c68" stroke-width="2.4"/>
+  <path class="wire" d="M388 392 H512 V302 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 392 H512 V302 H619" stroke="#305c68" stroke-width="2.4"/>
+  <path class="wire" d="M512 392 V446 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M512 392 V446 H619" stroke="#305c68" stroke-width="2.4"/>
+  <path class="wire" d="M388 425 H455 V462 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M388 425 H455 V462 H619" stroke="#305c68" stroke-width="2.4"/>
+  <circle cx="480" cy="359" r="3.5" fill="#305c68"/>
+  <circle cx="512" cy="392" r="3.5" fill="#305c68"/>
+  <path class="wire" d="M593 266 H619" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M593 266 H619" stroke="#305c68" stroke-width="2.4"/>
+  <text x="583" y="272" class="signal" text-anchor="end">A</text>
+  <path d="M619 255 h40 a29 29 0 0 1 0 58 h-40 z" fill="#fff2de" stroke="#84531e" stroke-width="2"/>
+  <circle cx="693" cy="284" r="5" fill="white" stroke="#84531e" stroke-width="2"/>
+  <path class="wire" d="M698 284 H720" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M698 284 H720" stroke="#305c68" stroke-width="2.4"/>
+  <text x="730" y="290" class="signal" text-anchor="start">Z₁</text>
+  <path d="M619 409 h40 a29 29 0 0 1 0 58 h-40 z" fill="#fff2de" stroke="#84531e" stroke-width="2"/>
+  <circle cx="693" cy="438" r="5" fill="white" stroke="#84531e" stroke-width="2"/>
+  <path class="wire" d="M698 438 H720" stroke="#fbfcfa" stroke-width="7"/>
+  <path class="wire" d="M698 438 H720" stroke="#305c68" stroke-width="2.4"/>
+  <text x="730" y="444" class="signal" text-anchor="start">Z₂</text>
+  <text x="23" y="469" class="note" text-anchor="start">实点表示分支。相同输入字母表示同一根信号线。</text>
+  <text x="23" y="494" class="note" text-anchor="start">G̅ 和全部 Y 输出均低有效。芯片地址 B 为高位、A 为低位。</text>
+</svg>
