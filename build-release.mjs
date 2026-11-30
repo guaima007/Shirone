@@ -225,10 +225,17 @@ const decoderPage = read('dist/posts/74ls139-decoder-logic/index.html');
 for (const marker of ['/blog/circuits/#combinational-logic', '74ls139-two-gates.svg', '74ls139-three-gates.svg', '门数核验']) {
   if (!decoderPage.includes(marker)) throw Error('Missing 74LS139 article content: ' + marker);
 }
-if ((decoderPage.match(/<table\b/g) ?? []).length !== 2 ||
-    (decoderPage.match(/class="katex-display"/g) ?? []).length !== 4 ||
-    decoderPage.includes('class="katex-error"')) {
-  throw Error('Check the two 74LS139 tables and four display equations');
+const decoderTables = decoderPage.match(/<table\b[^>]*>[\s\S]*?<\/table>/g) ?? [];
+for (const [heading, rows] of [['最小项', 9], ['组选', 3]]) {
+  if (!decoderTables.some(table => table.includes(heading) && (table.match(/<tr\b/g) ?? []).length === rows)) {
+    throw Error('Missing 74LS139 table or rows: ' + heading);
+  }
+}
+const decoderDisplays = (decoderPage.match(/class="katex-display"/g) ?? []).length;
+const decoderMathError = decoderPage.match(/class="katex-error"[^>]*>/)?.[0];
+if (decoderDisplays !== 4 || decoderMathError) {
+  throw Error('74LS139 HTML: display equations=' + decoderDisplays +
+    ', math error=' + (decoderMathError ?? 'none'));
 }
 console.log('Verified 74LS139 article, two schematics, two tables and four display equations.');
 const archivedPosts = [
