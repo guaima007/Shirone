@@ -46,7 +46,7 @@ for (const filename of readdirSync('posts').filter(name => name.endsWith('.md'))
   write(join('src/content/posts', filename), readFileSync(join('posts', filename)));
 }
 const figureDirectory = 'images/posts/circuit-diagrams';
-const figures = readdirSync('figures').filter(name => name.endsWith('.webp'));
+const figures = readdirSync('figures').filter(name => /\.(webp|svg)$/.test(name));
 for (const filename of figures) {
   write(join('public', figureDirectory, filename), readFileSync(join('figures', filename)));
 }
@@ -221,12 +221,23 @@ for(const file of required)if(!existsSync(join(dist,file)))throw Error('Missing 
 if(existsSync(join(dist,'politics'))||existsSync(join(dist,'assets/politics')))throw Error('Politics route unexpectedly restored');
 if(!read('dist/blog/index.html').includes('Fisheries'))throw Error('Blog content not applied');
 const circuitsArchive = read('dist/blog/circuits/index.html');
+const decoderPage = read('dist/posts/74ls139-decoder-logic/index.html');
+for (const marker of ['/blog/circuits/#combinational-logic', '74ls139-two-gates.svg', '74ls139-three-gates.svg', '门数核验']) {
+  if (!decoderPage.includes(marker)) throw Error('Missing 74LS139 article content: ' + marker);
+}
+if ((decoderPage.match(/<table\b/g) ?? []).length !== 2 ||
+    (decoderPage.match(/class="katex-display"/g) ?? []).length !== 4 ||
+    decoderPage.includes('class="katex-error"')) {
+  throw Error('Check the two 74LS139 tables and four display equations');
+}
+console.log('Verified 74LS139 article, two schematics, two tables and four display equations.');
 const archivedPosts = [
   ['basic-amplifiers', 'darlington-input-resistance'],
   ['basic-amplifiers', 'common-emitter-resistor-bandwidth'],
   ['power-amplifiers', 'bjt-power-dissipation'],
   ['dc-power', 'rectifier-capacitor-filter'],
   ['combinational-logic', 'combinational-logic-static-hazard'],
+  ['combinational-logic', '74ls139-decoder-logic'],
   ['sequential-logic', '74ls161-counter-frequency-divider'],
   ['pulse-waveforms', 'schmitt-trigger-555-triangle-wave'],
   ['digital-to-analog', 'two-stage-weighted-resistor-dac'],
