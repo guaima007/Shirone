@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 462" role="img" aria-labelledby="title desc">
+  <title id="title">同步模四计数器与双路输出译码</title>
+  <desc id="desc">两个下降沿 JK 触发器的 CLK 相连。低位 JK 接 1，低位 Q 反馈到高位 JK。高低位 Q 进入或门，高位 Q 与低位反相输出进入与门。实心点表示并接。</desc>
+  <rect x="1" y="1" width="788" height="460" rx="18" fill="#f7fafc" stroke="#cad5df" stroke-width="2"/>
+  <g fill="#fff" stroke="#26374a" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="275" y="58" width="165" height="134" rx="5"/>
+    <rect x="275" y="302" width="165" height="134" rx="5"/>
+    <path d="M275 157l13 9-13 9z M275 401l13 9-13 9z"/>
+    <rect x="658" y="119" width="62" height="63" rx="4"/>
+    <rect x="658" y="283" width="62" height="62" rx="4"/>
+  </g>
+  <g fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path id="high-level" stroke="#26374a" d="M163 75V126H275 M163 91H275"/>
+    <path id="clock" stroke="#9b4715" d="M45 238H103 M103 166H263 M103 166V410H263"/>
+    <path id="q0" stroke="#135d82" d="M440 91H530V135H658 M489 91V238H193V370H275 M193 335H275"/>
+    <path id="q0-complement" stroke="#734792" d="M440 141H480 Q489 125 498 141 H550V329H579 Q588 313 597 329 H658"/>
+    <path id="q1" stroke="#196641" d="M440 335H588V166H658 M588 299H658"/>
+    <path id="outputs" stroke="#26374a" d="M720 150H744 M720 314H744"/>
+  </g>
+  <g stroke="#9b4715" stroke-width="2.5" fill="#fff">
+    <circle cx="269" cy="166" r="6"/><circle cx="269" cy="410" r="6"/>
+  </g>
+  <circle cx="163" cy="91" r="4" fill="#26374a"/>
+  <circle cx="103" cy="238" r="4" fill="#9b4715"/>
+  <g fill="#135d82"><circle cx="489" cy="91" r="4"/><circle cx="193" cy="335" r="4"/></g>
+  <circle cx="588" cy="299" r="4" fill="#196641"/>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="20" fill="#26374a" dominant-baseline="middle">
+    <text x="155" y="62">1</text>
+    <text x="42" y="220" fill="#9b4715">CLK</text>
+    <text x="300" y="91">J₀</text><text x="300" y="126">K₀</text>
+    <text x="431" y="91" text-anchor="end">Q₀</text>
+    <text x="431" y="141" text-anchor="end">Q̅₀</text>
+    <text x="390" y="166" text-anchor="end" font-size="17">低位 JK</text>
+    <text x="300" y="335">J₁</text><text x="300" y="370">K₁</text>
+    <text x="431" y="335" text-anchor="end">Q₁</text>
+    <text x="390" y="410" text-anchor="end" font-size="17">高位 JK</text>
+    <text x="689" y="150" text-anchor="middle">≥1</text>
+    <text x="689" y="314" text-anchor="middle">&amp;</text>
+    <text x="749" y="150">F₁</text>
+    <text x="749" y="314">F₂</text>
+  </g>
+</svg>

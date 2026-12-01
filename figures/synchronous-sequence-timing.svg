@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 790 350" role="img" aria-labelledby="title desc">
+  <title id="title">同步序列发生器的两轮理想波形</title>
+  <desc id="desc">初态 00。竖虚线对准 CLK 的八个下降沿。标签从第零拍到第八拍，F1 的有效电平为 011101110，F2 为 001000100。</desc>
+  <rect x="1" y="1" width="788" height="348" rx="18" fill="#f7fafc" stroke="#cad5df" stroke-width="2"/>
+  <g stroke="#d2dbe4" stroke-dasharray="4 5" stroke-width="1.4">
+    <path d="M202 77V321"/>
+    <path d="M270 77V321"/>
+    <path d="M338 77V321"/>
+    <path d="M406 77V321"/>
+    <path d="M474 77V321"/>
+    <path d="M542 77V321"/>
+    <path d="M610 77V321"/>
+    <path d="M678 77V321"/>
+  </g>
+  <g font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="18" fill="#26374a" dominant-baseline="middle">
+    <text x="28" y="28">拍序</text><text x="28" y="57">Q₁Q₀</text>
+    <text x="28" y="101" fill="#9b4715">CLK</text>
+    <text x="28" y="152" fill="#196641">Q₁</text><text x="28" y="203" fill="#135d82">Q₀</text>
+    <text x="28" y="254" fill="#6b448e">F₁</text><text x="28" y="305" fill="#6b448e">F₂</text>
+    <g text-anchor="middle">
+      <text x="168" y="28">0</text><text x="168" y="57">00</text>
+      <text x="236" y="28">1</text><text x="236" y="57">01</text>
+      <text x="304" y="28">2</text><text x="304" y="57">10</text>
+      <text x="372" y="28">3</text><text x="372" y="57">11</text>
+      <text x="440" y="28">4</text><text x="440" y="57">00</text>
+      <text x="508" y="28">5</text><text x="508" y="57">01</text>
+      <text x="576" y="28">6</text><text x="576" y="57">10</text>
+      <text x="644" y="28">7</text><text x="644" y="57">11</text>
+      <text x="712" y="28">8</text><text x="712" y="57">00</text>
+    </g>
+  </g>
+  <g fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path id="clk-wave" stroke="#9b4715" d="M134 111 H168V91H202V111 H236V91H270V111 H304V91H338V111 H372V91H406V111 H440V91H474V111 H508V91H542V111 H576V91H610V111 H644V91H678V111 H712V91H757"/>
+    <path id="q1-wave" stroke="#196641" d="M134 162 H202 H270V142 H338 H406V162 H474 H542V142 H610 H678V162 H757"/>
+    <path id="q0-wave" stroke="#135d82" d="M134 213 H202V193 H270V213 H338V193 H406V213 H474V193 H542V213 H610V193 H678V213 H757"/>
+    <path id="f1-wave" stroke="#6b448e" d="M134 264 H202V244 H270 H338 H406V264 H474V244 H542 H610 H678V264 H757"/>
+    <path id="f2-wave" stroke="#6b448e" d="M134 315 H202 H270V295 H338V315 H406 H474 H542V295 H610V315 H678 H757"/>
+  </g>
+</svg>
