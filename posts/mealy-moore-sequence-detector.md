@@ -63,7 +63,7 @@ lang: zh-CN
 | Z | 1 | 0 | 0 | 0 | 1 |
 
 $$
-D_1=Q_0(X+Q_1),\qquad D_0=X,\qquad Z=Q_1\overline{Q_0}X.
+D_1=Q_0(X+Q_1),\qquad D_0=X,\qquad Z=Q_1\bar{Q}_0X.
 $$
 
 ![Mealy 同步电路。X 与 Q1 的或送入与门，再与 Q0 相与送 D1；X 直连 D0；检测输出另由三输入与门取得。](/images/posts/circuit-diagrams/1101-mealy-circuit.svg)
@@ -89,7 +89,7 @@ $$
 | 11 | d | d | d | d |
 | 10 | 0 | 0 | d | d |
 
-**$D_1$ 的 1 在 $m_3,m_4,m_5,m_9$。** 三组分别为 $(3,11)$、$(4,5,12,13)$、$(9,11,13,15)$，给出 $\overline B CX$、$B\overline C$、$AX$。最后一组利用了卡诺图底部两行，覆盖成功态读 1 的转移；漏掉 $m_9$ 就会丢失第二次重叠命中。
+**$D_1$ 的 1 在 $m_3,m_4,m_5,m_9$。** 三组分别为 $(3,11)$、$(4,5,12,13)$、$(9,11,13,15)$，给出 $\bar{B} CX$、$B\bar{C}$、$AX$。最后一组利用了卡诺图底部两行，覆盖成功态读 1 的转移；漏掉 $m_9$ 就会丢失第二次重叠命中。
 
 | $AB\backslash CX$ | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ $$
 | 11 | d | d | d | d |
 | 10 | 0 | 1 | d | d |
 
-**$D_0$ 的 1 在 $m_1,m_4$。** $m_4$ 与 $m_{12}$ 圈一对，得 $B\overline C\,\overline X$。$m_1$ 的四个邻格 $m_0,m_3,m_5,m_9$ 全为 0，只能单圈，四个变量都得保留。
+**$D_0$ 的 1 在 $m_1,m_4$。** $m_4$ 与 $m_{12}$ 圈一对，得 $B\bar{C}\,\bar{X}$。$m_1$ 的四个邻格 $m_0,m_3,m_5,m_9$ 全为 0，只能单圈，四个变量都得保留。
 
 | $AB\backslash CX$ | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -112,13 +112,13 @@ $$
 $$
 \begin{aligned}
 D_2 &= BCX,\\
-D_1 &= AX+B\overline C+\overline B CX,\\
-D_0 &= B\overline C\,\overline X+\overline A\,\overline B\,\overline C X,\\
+D_1 &= AX+B\bar{C}+\bar{B} CX,\\
+D_0 &= B\bar{C}\,\bar{X}+\bar{A}\,\bar{B}\,\bar{C} X,\\
 Z &= A.
 \end{aligned}
 $$
 
-$Z$ 只取决于现态。若把三个无效态的输出也作为无关项，$A=1$ 的四个状态可一起圈，直接从 $Q_2$ 取 $Z$。若题目规定**无效态输出必须为 0**，改用成功态的完整译码 $Z=A\overline B\,\overline C$，三个 D 方程仍可沿用。
+$Z$ 只取决于现态。若把三个无效态的输出也作为无关项，$A=1$ 的四个状态可一起圈，直接从 $Q_2$ 取 $Z$。若题目规定**无效态输出必须为 0**，改用成功态的完整译码 $Z=A\bar{B}\,\bar{C}$，三个 D 方程仍可沿用。
 
 ![Moore 同步电路。三组门分别接 D2、D1、D0，反馈 A、B、C 及其反相取自触发器，三只触发器的时钟端并接，Z 直接取 A。](/images/posts/circuit-diagrams/1101-moore-circuit.svg)
 

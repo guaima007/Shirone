@@ -266,12 +266,16 @@ for (const figure of ['mealy-states', 'mealy-circuit', 'moore-states', 'moore-ci
     throw Error('Missing sequence detector figure: ' + figure);
   }
 }
-if (!detectorPage.includes('/blog/circuits/#sequential-logic') ||
-    !detectorPage.includes('1101101') ||
-    (detectorPage.match(/<table\b/g) ?? []).length !== 9 ||
-    (detectorPage.match(/class="katex-display"/g) ?? []).length !== 2 ||
-    detectorPage.includes('class="katex-error"')) {
-  throw Error('Check detector article tables, equations and chapter backlink');
+const detectorChecks = {
+  chapter: detectorPage.includes('/blog/circuits/#sequential-logic'),
+  trace: detectorPage.includes('1101101'),
+  tableHeaders: (detectorPage.match(/<thead\b/g) ?? []).length,
+  displays: (detectorPage.match(/class="katex-display"/g) ?? []).length,
+  mathError: detectorPage.match(/class="katex-error"[^>]*>/)?.[0],
+};
+if (!detectorChecks.chapter || !detectorChecks.trace || detectorChecks.tableHeaders !== 9 ||
+    detectorChecks.displays !== 2 || detectorChecks.mathError) {
+  throw Error('Detector article verification: ' + JSON.stringify(detectorChecks));
 }
 console.log('Verified detector chapter entry, nine tables, two display equations and five figures.');
 const opAmpPage = read('dist/posts/op-amp-linear-nonlinear/index.html');
