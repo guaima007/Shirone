@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 265" role="img" aria-labelledby="title desc"><title id="title">1101101 检测时序</title><desc id="desc">虚线为第 1 至 7 位输入的采样上升沿。Mealy 在第 4、7 沿前为高，Moore 在这两沿后为高。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#304458"/></marker></defs><rect width="100%" height="100%" rx="14" fill="#f7fafc"/><g font-family="Segoe UI, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round"><path d="M152 38V238" stroke="#c4cfd8" stroke-dasharray="3 4"/>
+<text x="152" y="27" text-anchor="middle" font-size="17" fill="#445b6d" font-weight="700">1</text>
+<path d="M233 38V238" stroke="#c4cfd8" stroke-dasharray="3 4"/>
+<text x="233" y="27" text-anchor="middle" font-size="17" fill="#445b6d" font-weight="700">2</text>
+<path d="M314 38V238" stroke="#c4cfd8" stroke-dasharray="3 4"/>
+<text x="314" y="27" text-anchor="middle" font-size="17" fill="#445b6d" font-weight="700">3</text>
+<path d="M395 38V238" stroke="#8dbeb3" stroke-dasharray="3 4"/>
+<text x="395" y="27" text-anchor="middle" font-size="17" fill="#0b6659" font-weight="700">4</text>
+<path d="M476 38V238" stroke="#c4cfd8" stroke-dasharray="3 4"/>
+<text x="476" y="27" text-anchor="middle" font-size="17" fill="#445b6d" font-weight="700">5</text>
+<path d="M557 38V238" stroke="#c4cfd8" stroke-dasharray="3 4"/>
+<text x="557" y="27" text-anchor="middle" font-size="17" fill="#445b6d" font-weight="700">6</text>
+<path d="M638 38V238" stroke="#8dbeb3" stroke-dasharray="3 4"/>
+<text x="638" y="27" text-anchor="middle" font-size="17" fill="#0b6659" font-weight="700">7</text>
+<text x="21" y="27" text-anchor="start" font-size="15" fill="#26374a" font-weight="500">采样沿</text>
+<text x="19" y="83" text-anchor="start" font-size="16" fill="#26374a" font-weight="700">CLK</text>
+<text x="19" y="135" text-anchor="start" font-size="16" fill="#26374a" font-weight="700">X</text>
+<text x="19" y="186" text-anchor="start" font-size="16" fill="#26374a" font-weight="700">Mealy Z</text>
+<text x="19" y="237" text-anchor="start" font-size="16" fill="#26374a" font-weight="700">Moore Z</text>
+<path d="M112 88 H152 V64 H192 V88 H233 V64 H273 V88 H314 V64 H354 V88 H395 V64 H435 V88 H476 V64 H516 V88 H557 V64 H597 V88 H638 V64 H678 V88 H710" stroke="#304458" stroke-width="2.8" fill="none"/>
+<path d="M112 116 H273 V140 H354 V116 H516 V140 H597 V116 H710" stroke="#304458" stroke-width="2.8" fill="none"/>
+<path d="M112 191 H354 V167 H395 V191 H597 V167 H638 V191 H710" stroke="#087968" stroke-width="2.8" fill="none"/>
+<path d="M112 242 H395 V218 H476 V242 H638 V218 H710" stroke="#087968" stroke-width="2.8" fill="none"/></g></svg>

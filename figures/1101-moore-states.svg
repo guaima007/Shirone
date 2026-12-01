@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 681 273" role="img" aria-labelledby="title desc"><title id="title">Moore 状态转换图</title><desc id="desc">按箭头读输入。节点下方为状态编码。</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#304458"/></marker></defs><rect width="100%" height="100%" rx="14" fill="#f7fafc"/><g font-family="Segoe UI, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round"><circle cx="65" cy="137" r="30" fill="#fff" stroke="#304458" stroke-width="2"/>
+<text x="65" y="138" text-anchor="middle" font-size="17" fill="#26374a" font-weight="700">S₀/0</text>
+<text x="65" y="156" text-anchor="middle" font-size="13" fill="#26374a" font-weight="500">000</text>
+<circle cx="203" cy="137" r="30" fill="#fff" stroke="#304458" stroke-width="2"/>
+<text x="203" y="138" text-anchor="middle" font-size="17" fill="#26374a" font-weight="700">S₁/0</text>
+<text x="203" y="156" text-anchor="middle" font-size="13" fill="#26374a" font-weight="500">001</text>
+<circle cx="341" cy="137" r="30" fill="#fff" stroke="#304458" stroke-width="2"/>
+<text x="341" y="138" text-anchor="middle" font-size="17" fill="#26374a" font-weight="700">S₂/0</text>
+<text x="341" y="156" text-anchor="middle" font-size="13" fill="#26374a" font-weight="500">010</text>
+<circle cx="479" cy="137" r="30" fill="#fff" stroke="#304458" stroke-width="2"/>
+<text x="479" y="138" text-anchor="middle" font-size="17" fill="#26374a" font-weight="700">S₃/0</text>
+<text x="479" y="156" text-anchor="middle" font-size="13" fill="#26374a" font-weight="500">011</text>
+<circle cx="617" cy="137" r="30" fill="#dbefe9" stroke="#304458" stroke-width="2"/>
+<text x="617" y="138" text-anchor="middle" font-size="17" fill="#26374a" font-weight="700">S₄/1</text>
+<text x="617" y="156" text-anchor="middle" font-size="13" fill="#26374a" font-weight="500">100</text>
+<g data-from="0" data-to="0" data-input="0" data-hit="0">
+<path d="M83 113 C113 44 17 44 47 112" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="65" y="60" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">0</text>
+</g>
+<g data-from="2" data-to="2" data-input="1" data-hit="0">
+<path d="M359 113 C389 44 293 44 323 112" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="341" y="60" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">1</text>
+</g>
+<g data-from="0" data-to="1" data-input="1" data-hit="0">
+<path d="M95 137 H172" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="134" y="127" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">1</text>
+</g>
+<g data-from="1" data-to="2" data-input="1" data-hit="0">
+<path d="M233 137 H310" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="272" y="127" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">1</text>
+</g>
+<g data-from="2" data-to="3" data-input="0" data-hit="0">
+<path d="M371 137 H448" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="410" y="127" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">0</text>
+</g>
+<g data-from="3" data-to="4" data-input="1" data-hit="0">
+<path d="M509 137 H586" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="548" y="127" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">1</text>
+</g>
+<g data-from="1" data-to="0" data-input="0" data-hit="0">
+<path d="M190 164 C190 190 78 190 78 164" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="134" y="179" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">0</text>
+</g>
+<g data-from="3" data-to="0" data-input="0" data-hit="0">
+<path d="M479 167 C479 233 65 233 65 167" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="272" y="233" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">0</text>
+</g>
+<g data-from="4" data-to="0" data-input="0" data-hit="0">
+<path d="M630 164 C630 277 52 277 52 164" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="341" y="267" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">0</text>
+</g>
+<g data-from="4" data-to="2" data-input="1" data-hit="0">
+<path d="M617 107 C617 2 379 2 365 117" stroke="#304458" stroke-width="2.2" fill="none" marker-end="url(#arrow)"/>
+<text x="489" y="28" text-anchor="middle" font-size="16" fill="#0b6659" font-weight="700">1</text>
+</g></g></svg>

@@ -247,6 +247,7 @@ const archivedPosts = [
   ['combinational-logic', 'combinational-logic-static-hazard'],
   ['combinational-logic', '74ls139-decoder-logic'],
   ['sequential-logic', '74ls161-counter-frequency-divider'],
+  ['sequential-logic', 'mealy-moore-sequence-detector'],
   ['pulse-waveforms', 'schmitt-trigger-555-triangle-wave'],
   ['digital-to-analog', 'two-stage-weighted-resistor-dac'],
 ];
@@ -258,6 +259,21 @@ for (const [chapter, slug] of archivedPosts) {
   }
 }
 const dividerSlug = '74ls161-counter-frequency-divider';
+const detectorPage = read('dist/posts/mealy-moore-sequence-detector/index.html');
+for (const figure of ['mealy-states', 'mealy-circuit', 'moore-states', 'moore-circuit', 'timing']) {
+  const path = '/images/posts/circuit-diagrams/1101-' + figure + '.svg';
+  if (!detectorPage.includes(path) || !read('dist' + path).includes('<svg')) {
+    throw Error('Missing sequence detector figure: ' + figure);
+  }
+}
+if (!detectorPage.includes('/blog/circuits/#sequential-logic') ||
+    !detectorPage.includes('1101101') ||
+    (detectorPage.match(/<table\b/g) ?? []).length !== 9 ||
+    (detectorPage.match(/class="katex-display"/g) ?? []).length !== 2 ||
+    detectorPage.includes('class="katex-error"')) {
+  throw Error('Check detector article tables, equations and chapter backlink');
+}
+console.log('Verified detector chapter entry, nine tables, two display equations and five figures.');
 const opAmpPage = read('dist/posts/op-amp-linear-nonlinear/index.html');
 if (!opAmpPage.includes('/blog/circuits/#integrated-op-amps') ||
     !opAmpPage.includes('虚断仍然成立') ||
