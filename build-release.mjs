@@ -173,11 +173,6 @@ async function retrieve(path) {
   }
   throw Error(path+' '+lastError.message);
 }
-const publishedPortal=(await retrieve('/')).toString('utf8');
-if(!publishedPortal.includes('专业课错题导出')||!publishedPortal.includes('数学错题导出')||publishedPortal.includes('/politics/'))throw Error('Unexpected portal revision');
-const portalPaths=new Set(Array.from(publishedPortal.matchAll(/(?:src|href)="(\/(?:assets\/portal\/|_astro\/|favicon\/)[^"?#]+)"/g),m=>m[1]));
-portalPaths.add('/assets/portal/gojo-mobile.webp');
-portalPaths.add('/assets/portal/gojo.webp');
 const downloaded=new Set();
 async function keepAsset(path) {
   if(downloaded.has(path))return;
@@ -193,7 +188,8 @@ async function keepAsset(path) {
       .filter(p=>p.startsWith('/_astro/')||p.startsWith('/assets/portal/')).map(keepAsset));
   }
 }
-await Promise.all([...portalPaths].map(keepAsset));
+// The blog banner still uses these existing images. The portal has its own local sources.
+await Promise.all(['/assets/portal/gojo-mobile.webp', '/assets/portal/gojo.webp'].map(keepAsset));
 const examPaths=['index.html','app.js','style.css','export-pdf.js','catalog.json','seal.svg','hall.svg'].map(name=>'/828/'+name);
 const examIndex=(await retrieve('/828/')).toString('utf8');
 if(examIndex.includes('打开本机原卷')||!examIndex.includes('专业课错题本'))throw Error('Expected online 828');
@@ -210,17 +206,24 @@ const dist=join(theme,'dist');
 // The feed lists the same published posts as the blog, including posts on later pages.
 const feed = read('dist/rss.xml').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, '');
 const postCount = [...feed.matchAll(/<item(?:\s[^>]*)?>/g)].length;
-const blogSummary = /(<strong>进入博客<\/strong>\s*<small>)[^<]*(<\/small>)/;
-if (!blogSummary.test(publishedPortal)) throw Error('Missing blog entry summary in portal');
-write('dist/index.html', publishedPortal.replace(blogSummary, (_, start, end) =>
-  start + postCount + ' 篇文章 · 项目笔记与数模电复习' + end
-));
+const portal = readFileSync('portal/index.html', 'utf8');
+const countPlaceholder = '<span data-post-count hidden></span>';
+if (!portal.includes(countPlaceholder)) throw Error('Missing blog post count placeholder in portal');
+write('dist/index.html', portal.replace(countPlaceholder, `<span> · ${postCount} 篇</span>`));
+for (const file of ['portal.css', 'portal-line-field.js']) {
+  write('dist/' + file, readFileSync(join('portal', file)));
+}
 const required=['blog/index.html','blog/circuits/index.html','archive/index.html','about/index.html','friends/index.html','devices/index.html','rss.xml','828/index.html','828/media/095.webp',...readdirSync(join(theme,'src/content/posts')).filter(n=>n.endsWith('.md')).map(n=>'posts/'+n.slice(0,-3)+'/index.html')];
 required.push(...figures.map(filename => join(figureDirectory, filename)));
 for(const file of required)if(!existsSync(join(dist,file)))throw Error('Missing published route: '+file);
 if(existsSync(join(dist,'politics'))||existsSync(join(dist,'assets/politics')))throw Error('Politics route unexpectedly restored');
 if(!read('dist/blog/index.html').includes('Fisheries'))throw Error('Blog content not applied');
 const circuitsArchive = read('dist/blog/circuits/index.html');
+for (const subject of ['digital', 'analog']) {
+  if (!portal.includes(`href="/blog/circuits/#${subject}"`) || !circuitsArchive.includes(`id="${subject}"`)) {
+    throw Error('Missing portal link or archive destination: ' + subject);
+  }
+}
 const decoderPage = read('dist/posts/74ls139-decoder-logic/index.html');
 for (const marker of ['/blog/circuits/#combinational-logic', '74ls139-two-gates.svg', '74ls139-three-gates.svg', '门数核验']) {
   if (!decoderPage.includes(marker)) throw Error('Missing 74LS139 article content: ' + marker);

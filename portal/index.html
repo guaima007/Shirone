@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="浏览 YMHZONE 的数字电路、模拟电路复习笔记与博客文章。">
+  <title>网站导航 · YMHZONE</title>
+  <link rel="icon" href="/favicon/favicon.ico">
+  <link rel="stylesheet" href="./portal.css">
+  <script defer src="./portal-line-field.js"></script>
+</head>
+<body>
+  <header class="studio-bar">
+    <div class="container studio-bar-inner">
+      <a class="wordmark" href="/" aria-label="YMHZONE 网站导航" aria-current="page">YMHZONE<span>.</span></a>
+      <button class="motion-control" type="button" hidden aria-pressed="false">
+        <span class="motion-indicator" aria-hidden="true"></span>线场动效
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <header class="intro">
+      <h1>数模电与博客</h1>
+      <p>数字电路、模拟电路复习笔记，以及我的项目记录。</p>
+    </header>
+    <nav class="field-grid" aria-label="博客栏目">
+      <a class="field-card field-card-digital" href="/blog/circuits/#digital" aria-labelledby="digital-title" aria-describedby="digital-description">
+        <canvas data-field="digital" aria-hidden="true"></canvas>
+        <span class="field-label" lang="en">Digital Circuits</span>
+        <div class="field-caption">
+          <h2 id="digital-title">数电</h2>
+          <p id="digital-description">组合逻辑、时序电路与脉冲波形</p>
+          <span class="field-action" aria-hidden="true">查阅数电 <span>↗</span></span>
+        </div>
+      </a>
+      <a class="field-card field-card-analog" href="/blog/circuits/#analog" aria-labelledby="analog-title" aria-describedby="analog-description">
+        <canvas data-field="analog" aria-hidden="true"></canvas>
+        <span class="field-label" lang="en">Analog Circuits</span>
+        <div class="field-caption">
+          <h2 id="analog-title">模电</h2>
+          <p id="analog-description">放大电路、集成运放与直流电源</p>
+          <span class="field-action" aria-hidden="true">查阅模电 <span>↗</span></span>
+        </div>
+      </a>
+      <a class="field-card field-card-blog" href="/blog/" aria-labelledby="blog-title" aria-describedby="blog-description">
+        <canvas data-field="blog" aria-hidden="true"></canvas>
+        <span class="field-label" lang="en">Blog</span>
+        <div class="field-caption">
+          <h2 id="blog-title">博客</h2>
+          <p id="blog-description">项目笔记与数模电复习<span data-post-count hidden></span></p>
+          <span class="field-action" aria-hidden="true">浏览文章 <span>↗</span></span>
+        </div>
+      </a>
+    </nav>
+  </main>
+  <footer class="container">
+    <nav class="tools-bar" aria-label="错题导出">
+      <span>错题工具</span>
+      <div class="tools-links">
+        <a href="https://880.ymhzone.xyz/">数学错题导出<span aria-hidden="true"> ↗</span></a>
+        <a href="/828/">专业课错题导出<span aria-hidden="true"> ↗</span></a>
+      </div>
+    </nav>
+  </footer>
+</body>
+</html>
