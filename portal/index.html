@@ -12,7 +12,7 @@
 <body>
   <header class="studio-bar">
     <div class="container studio-bar-inner">
-      <a class="wordmark" href="/" aria-label="YMHZONE 网站导航" aria-current="page">YMHZONE<span>.</span></a>
+      <a class="wordmark" href="/" aria-label="領域展開 · 网站导航" aria-current="page"><span class="wordmark-sigil" aria-hidden="true"></span>領域展開</a>
       <button class="motion-control" type="button" hidden aria-pressed="false">
         <span class="motion-indicator" aria-hidden="true"></span>线场动效
       </button>
@@ -20,8 +20,21 @@
   </header>
   <main class="container">
     <header class="intro">
-      <h1>数模电与博客</h1>
-      <p>数字电路、模拟电路复习笔记，以及我的项目记录。</p>
+      <picture class="intro-art" aria-hidden="true">
+        <source media="(width < 48rem)" srcset="/__membership/gojo-mobile.webp">
+        <img src="/__membership/gojo.webp" width="1600" height="900" alt="">
+      </picture>
+      <div class="intro-copy">
+        <h1>数模电与博客</h1>
+        <p>数电、模电复习笔记与项目记录。</p>
+        <div class="portal-profile">
+          <img class="portal-avatar" src="/assets/images/avatar.webp" width="48" height="48" alt="">
+          <div>
+            <span class="profile-name">YMHZ</span>
+            <span class="portal-clock" hidden>北京时间 <time></time></span>
+          </div>
+        </div>
+      </div>
     </header>
     <nav class="field-grid" aria-label="博客栏目">
       <a class="field-card field-card-digital" href="/blog/circuits/#digital" aria-labelledby="digital-title" aria-describedby="digital-description">
@@ -68,5 +81,27 @@
       </div>
     </nav>
   </footer>
+  <script>
+    (() => {
+      const clock = document.querySelector('.portal-clock');
+      const time = clock.querySelector('time');
+      const formatter = new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+      });
+      let timer;
+      function update() {
+        clearTimeout(timer);
+        if (document.hidden) return;
+        const now = new Date();
+        time.dateTime = now.toISOString();
+        time.textContent = formatter.format(now);
+        clock.hidden = false;
+        timer = setTimeout(update, 60_000 - now.getTime() % 60_000);
+      }
+      update();
+      document.addEventListener('visibilitychange', update);
+    })();
+  </script>
 </body>
 </html>
