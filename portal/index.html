@@ -31,7 +31,7 @@
           <img class="portal-avatar" src="/assets/images/avatar.webp" width="48" height="48" alt="">
           <div>
             <span class="profile-name">YMHZ</span>
-            <span class="portal-clock" hidden>北京时间 <time></time></span>
+            <span class="portal-clock" hidden><span>北京时间</span> <time></time></span>
           </div>
         </div>
       </div>
@@ -87,7 +87,7 @@
       const time = clock.querySelector('time');
       const formatter = new Intl.DateTimeFormat('zh-CN', {
         timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
       });
       let timer;
       function update() {
@@ -97,7 +97,7 @@
         time.dateTime = now.toISOString();
         time.textContent = formatter.format(now);
         clock.hidden = false;
-        timer = setTimeout(update, 60_000 - now.getTime() % 60_000);
+        timer = setTimeout(update, 1_000 - now.getMilliseconds());
       }
       update();
       document.addEventListener('visibilitychange', update);

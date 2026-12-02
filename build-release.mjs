@@ -213,6 +213,7 @@ write('dist/index.html', portal.replace(countPlaceholder, `<span> · ${postCount
 for (const file of ['portal.css', 'portal-line-field.js']) {
   write('dist/' + file, readFileSync(join('portal', file)));
 }
+cpSync('portal/fonts/portal', join(dist, 'fonts/portal'), { recursive: true });
 const required=['blog/index.html','blog/circuits/index.html','archive/index.html','about/index.html','friends/index.html','devices/index.html','rss.xml','828/index.html','828/media/095.webp',...readdirSync(join(theme,'src/content/posts')).filter(n=>n.endsWith('.md')).map(n=>'posts/'+n.slice(0,-3)+'/index.html')];
 required.push(...figures.map(filename => join(figureDirectory, filename)));
 for(const file of required)if(!existsSync(join(dist,file)))throw Error('Missing published route: '+file);

@@ -1,3 +1,31 @@
+@font-face {
+  font-family: 'Portal Sora';
+  src: url('./fonts/portal/sora.woff') format('woff');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Portal Space Mono';
+  src: url('./fonts/portal/space-mono.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Portal Noto Sans SC';
+  src: url('./fonts/portal/noto-sans-sc.woff') format('woff');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Portal Noto Serif SC';
+  src: url('./fonts/portal/noto-serif-sc.woff') format('woff');
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --page: #0f0d13;
@@ -7,9 +35,9 @@
   --gold: #f0cca6;
   --focus: #c4b5fd;
   --rule: #3c3344;
-  --serif: 'Instrument Serif', Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
-  --sans: Inter, system-ui, 'Microsoft YaHei', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+  --serif: 'Portal Noto Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+  --sans: 'Portal Sora', 'Portal Noto Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --mono: 'Portal Space Mono', ui-monospace, 'Cascadia Mono', Menlo, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -53,7 +81,7 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font: 400 24px/1 var(--serif);
+  font: 600 24px/1 var(--serif);
   letter-spacing: 0.055em;
   text-decoration: none;
 }
@@ -136,7 +164,7 @@ a { color: inherit; }
 
 .intro h1 {
   margin: 0;
-  font: 400 clamp(36px, 6vw, 60px)/1.1 var(--serif);
+  font: 600 clamp(36px, 6vw, 60px)/1.1 var(--serif);
   letter-spacing: -0.02em;
 }
 
@@ -162,13 +190,16 @@ a { color: inherit; }
 .profile-name { color: var(--gold); font: 500 14px/1.4 var(--sans); letter-spacing: 0.08em; }
 
 .portal-clock {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 7px;
   margin-top: 3px;
   color: var(--muted);
   font-size: 11px;
 }
 
-.portal-clock time { margin-inline-start: 4px; font: 400 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.portal-clock time { font: 400 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .field-grid {
   display: grid;
@@ -238,7 +269,7 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 
-.field-caption h2 { margin: 0; font: 400 36px/1.1 var(--serif); }
+.field-caption h2 { margin: 0; font: 600 36px/1.1 var(--serif); }
 .field-caption p { margin: 9px 0 14px; font-size: 13px; }
 
 .field-action {
@@ -296,4 +327,8 @@ footer.container { padding-bottom: 48px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .motion-control, .field-action { transition: border-color 150ms; }
+}
+
+@media (width < 25rem) {
+  .portal-clock time { font-size: 11px; }
 }
