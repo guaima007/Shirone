@@ -3,32 +3,52 @@
   const rows = 27;
   const sampleSize = 4;
   const widths = [1, 2, 3, 4];
-  const opacities = [0.15, 0.49, 0.8, 1];
+  const opacities = [0.09, 0.38, 0.78, 1];
   const tiltAngle = 5.5;
 
   const marks = {
-    digital: 'M2 22H7V10H14V22H20V10H26V22H30',
-    analog: 'M2 16C5.5 16 5.5 7 9.5 7S13.5 16 16 16 18.5 25 22.5 25 26.5 16 30 16',
-    blog: 'M16 10C12.5 6.5 7.8 6 3.5 7.5V23C8 21.5 12.4 22 16 25C19.6 22 24 21.5 28.5 23V7.5C24.2 6 19.5 6.5 16 10V25M7.5 12C9.4 11.7 11.2 12.1 12.6 13M7.5 16.5C9.4 16.2 11.2 16.6 12.6 17.5M19.4 13C20.8 12.1 22.6 11.7 24.5 12M19.4 17.5C20.8 16.6 22.6 16.2 24.5 16.5',
+    digital: {
+      // A chip package with three pins on each side and an inset die.
+      silhouette: [
+        'M9 8H23Q24 8 24 9V23Q24 24 23 24H9Q8 24 8 23V9Q8 8 9 8Z',
+        'M10 3.5H12.3V8.5H10ZM14.85 3.5H17.15V8.5H14.85ZM19.7 3.5H22V8.5H19.7Z',
+        'M10 23.5H12.3V28.5H10ZM14.85 23.5H17.15V28.5H14.85ZM19.7 23.5H22V28.5H19.7Z',
+        'M3.5 10H8.5V12.3H3.5ZM3.5 14.85H8.5V17.15H3.5ZM3.5 19.7H8.5V22H3.5Z',
+        'M23.5 10H28.5V12.3H23.5ZM23.5 14.85H28.5V17.15H23.5ZM23.5 19.7H28.5V22H23.5Z',
+      ],
+      cutouts: 'M11.8 11.8H20.2V20.2H11.8Z',
+    },
+    analog: {
+      // The op-amp triangle includes two input pins, an output and the polarity marks.
+      silhouette: [
+        'M7.5 4.7Q7.5 4.2 8.1 4.5L26.2 15.4Q27.2 16 26.2 16.6L8.1 27.5Q7.5 27.8 7.5 27.3Z',
+        'M2.8 10H8V12.4H2.8ZM2.8 19.6H8V22H2.8ZM24.2 14.8H29.2V17.2H24.2Z',
+      ],
+      cutouts: 'M10.25 10.55H15.35V12.3H10.25ZM12 17.35H13.7V19.1H15.5V20.8H13.7V22.55H12V20.8H10.2V19.1H12Z',
+    },
+    blog: {
+      // A fountain-pen nib with an open slit and circular vent.
+      silhouette: [
+        'M10.8 3.6H21.2Q22.4 3.6 22.4 4.8V7.4H9.6V4.8Q9.6 3.6 10.8 3.6Z',
+        'M9.6 9.2H22.4L26.4 16.8Q27.1 18.1 25.8 19.4L16 29L6.2 19.4Q4.9 18.1 5.6 16.8Z',
+      ],
+      cutouts: 'M19 16.5A3 3 0 1 1 13 16.5A3 3 0 0 1 19 16.5Z M15.1 18.7H16.9V29.3H15.1Z',
+    },
   };
 
-  function sampleMark(path) {
+  function sampleMark({ silhouette, cutouts }) {
     const scratch = document.createElement('canvas');
     const size = columns * sampleSize;
     scratch.width = scratch.height = size;
     const context = scratch.getContext('2d');
     context.fillStyle = '#000';
     context.fillRect(0, 0, size, size);
-    context.scale(size / 37, size / 37);
-    context.translate(2.5, 2.5);
-    context.lineCap = 'round';
-    context.lineJoin = 'round';
-    const mark = new Path2D(path);
-    for (const [luminance, width] of [['#4d4d4d', 5.4], ['#b8b8b8', 3.3], ['#fff', 2.1]]) {
-      context.strokeStyle = luminance;
-      context.lineWidth = width;
-      context.stroke(mark);
-    }
+    context.scale(size / 36, size / 36);
+    context.translate(2, 2);
+    context.fillStyle = '#fff';
+    for (const path of silhouette) context.fill(new Path2D(path));
+    context.fillStyle = '#000';
+    context.fill(new Path2D(cutouts));
     // The source is grayscale, so each RGB channel already equals its luminance.
     const pixels = context.getImageData(0, 0, size, size).data;
     const luminance = new Float32Array(columns * rows);
@@ -208,8 +228,8 @@
         const signal = luminance[index];
         const drift = Math.sin(column * 0.27 + row * 0.36 - elapsed * 0.9 + field.phase) *
           Math.cos(column * 0.18 - row * 0.48 + elapsed * 0.43);
-        const strength = signal * 0.94 + drift * (0.18 + signal * 0.08);
-        const level = strength < 0.15 ? 0 : strength < 0.45 ? 1 : strength < 0.81 ? 2 : 3;
+        const strength = signal * (0.93 + drift * 0.1);
+        const level = strength < 0.12 ? 0 : strength < 0.42 ? 1 : strength < 0.87 ? 2 : 3;
         levels[index] = level;
         const x = left + (column + 0.5) * cell;
         const y = top + (row + 0.5) * rowHeight;
