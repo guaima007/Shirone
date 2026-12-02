@@ -4,6 +4,7 @@
   const sampleSize = 4;
   const widths = [1, 2, 3, 4];
   const opacities = [0.15, 0.49, 0.8, 1];
+  const tiltAngle = 5.5;
 
   const marks = {
     digital: 'M2 22H7V10H14V22H20V10H26V22H30',
@@ -97,8 +98,84 @@
     context.globalAlpha = 1;
   }
 
-  function render(field, now, moving) {
-    const { context, canvas, bounds, luminance, levels, pointer } = field;
+  // Exact per-frame response of an underdamped spring, independent of refresh rate.
+  function springResponse(stiffness, damping, seconds) {
+    const decay = damping / 2;
+    const frequency = Math.sqrt(stiffness - decay * decay);
+    const envelope = Math.exp(-decay * seconds);
+    const cosine = envelope * Math.cos(frequency * seconds);
+    const sine = envelope * Math.sin(frequency * seconds) / frequency;
+    return { a: cosine + decay * sine, b: sine, c: -stiffness * sine, d: cosine - decay * sine };
+  }
+
+  function updateTilt(field, { a, b, c, d }) {
+    const { surface, tilt } = field;
+    for (const axis of [tilt.x, tilt.y, tilt.lift]) {
+      const target = field.hovered ? axis.target : 0;
+      const difference = axis.position - target;
+      axis.position = target + a * difference + b * axis.velocity;
+      axis.velocity = c * difference + d * axis.velocity;
+      if (Math.abs(axis.position - target) < 0.015 && Math.abs(axis.velocity) < 0.12) {
+        axis.position = target;
+        axis.velocity = 0;
+      }
+    }
+    const transform = tilt.x.position || tilt.y.position || tilt.lift.position
+      ? `perspective(950px) translateY(${-tilt.lift.position}px) rotateX(${tilt.x.position}deg) rotateY(${tilt.y.position}deg)`
+      : '';
+    if (transform !== field.transform) {
+      surface.style.transform = transform;
+      field.transform = transform;
+    }
+  }
+
+  function takePointer(field) {
+    const event = field.pendingPointer;
+    if (!event) return null;
+    field.pendingPointer = null;
+    // The link stays flat while its surface tilts, so pointer coordinates never feed back into the tilt.
+    const bounds = field.card.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    if (field.hovered) {
+      field.tilt.x.target = tiltAngle * (1 - 2 * Math.max(0, Math.min(1, y / bounds.height)));
+      field.tilt.y.target = tiltAngle * (2 * Math.max(0, Math.min(1, x / bounds.width)) - 1);
+    }
+    const previous = event.force ? null : field.lastPointer;
+    const fromX = previous?.x ?? x;
+    const fromY = previous?.y ?? y;
+    const dx = x - fromX;
+    const dy = y - fromY;
+    const lengthSquared = dx * dx + dy * dy;
+    if (previous && lengthSquared < 9) return null;
+    field.lastPointer = { x, y };
+    const strength = previous ? Math.min(1, 0.24 + Math.sqrt(lengthSquared) / 32) : 1;
+    return { fromX, fromY, x, y, dx, dy, lengthSquared, strength };
+  }
+
+  function nudgeLine(dx, dy, radius, radiusSquared, strength, velocity, index) {
+    const distanceSquared = dx * dx + dy * dy;
+    if (distanceSquared < 0.01 || distanceSquared >= radiusSquared) return;
+    const distance = Math.sqrt(distanceSquared);
+    const kick = 154 * strength * (1 - distance / radius) ** 2 / distance;
+    velocity[index] = Math.max(-158, Math.min(158, velocity[index] + dx * kick));
+    velocity[index + 1] = Math.max(-100, Math.min(100, velocity[index + 1] + dy * kick * 0.62));
+  }
+
+  function applySweep(sweep, x, y, radius, radiusSquared, velocity, index) {
+    nudgeLine(x - sweep.x, y - sweep.y, radius, radiusSquared, sweep.strength, velocity, index);
+    // Fill gaps between pointer samples without replacing the impulse at the pointer itself.
+    if (sweep.lengthSquared <= 144) return;
+    const relativeX = x - sweep.fromX;
+    const relativeY = y - sweep.fromY;
+    const fraction = (relativeX * sweep.dx + relativeY * sweep.dy) / sweep.lengthSquared;
+    if (fraction <= 0 || fraction >= 1) return;
+    nudgeLine(relativeX - sweep.dx * fraction, relativeY - sweep.dy * fraction,
+      radius, radiusSquared, sweep.strength * 0.55, velocity, index);
+  }
+
+  function render(field, now, moving, response, sweep) {
+    const { context, canvas, bounds, luminance, levels, offset, velocity } = field;
     const { width, height } = bounds;
     if (!width || !height) return;
     const dpr = window.devicePixelRatio || 1;
@@ -119,9 +196,11 @@
     const left = (width - plotSize) / 2;
     const top = Math.min((height - plotSize) * 0.42, height - plotSize - 162);
     const elapsed = moving ? now / 1000 : 0;
-    const impulseTime = moving ? (now - pointer.time) / 1000 : Infinity;
-    const impulse = impulseTime < 1.3 ? 12 * Math.exp(-5.5 * impulseTime) * Math.sin(18 * impulseTime) : 0;
-    const radius = plotSize * 0.3;
+    const radius = plotSize * 0.28;
+    const radiusSquared = radius * radius;
+    const waveActive = moving && (field.waveActive || sweep);
+    const { a, b, c, d } = response;
+    let stillMoving = false;
     const paths = widths.map(() => new Path2D());
     for (let row = 0; row < rows; row++) {
       for (let column = 0; column < columns; column++) {
@@ -134,19 +213,29 @@
         levels[index] = level;
         const x = left + (column + 0.5) * cell;
         const y = top + (row + 0.5) * rowHeight;
-        const dx = x - pointer.x;
-        const dy = y - pointer.y;
-        const distance = impulse ? Math.hypot(dx, dy) : 0;
-        const displacement = distance > 0 && distance < radius
-          ? impulse * (1 - distance / radius) ** 2 / distance
-          : 0;
-        const offsetX = dx * displacement;
-        const offsetY = dy * displacement * 0.58;
+        const axis = index * 2;
+        if (waveActive) {
+          if (sweep) applySweep(sweep, x, y, radius, radiusSquared, velocity, axis);
+          // Each line keeps its own momentum when the pointer travels to another part of the card.
+          for (let coordinate = axis; coordinate <= axis + 1; coordinate++) {
+            const position = offset[coordinate];
+            const speed = velocity[coordinate];
+            const nextPosition = a * position + b * speed;
+            const nextSpeed = c * position + d * speed;
+            const active = Math.abs(nextPosition) >= 0.025 || Math.abs(nextSpeed) >= 0.16;
+            offset[coordinate] = active ? nextPosition : 0;
+            velocity[coordinate] = active ? nextSpeed : 0;
+            stillMoving ||= active;
+          }
+        }
+        const offsetX = offset[axis];
+        const offsetY = offset[axis + 1];
         const halfLength = Math.max(0.5, rowHeight / 2 - 0.65);
         paths[level].moveTo(x + offsetX, y + offsetY - halfLength);
         paths[level].lineTo(x + offsetX, y + offsetY + halfLength);
       }
     }
+    field.waveActive = stillMoving;
     paths.forEach((path, level) => {
       context.globalAlpha = opacities[level];
       context.lineWidth = widths[level];
@@ -172,13 +261,22 @@
     const card = canvas.closest('a');
     const style = getComputedStyle(card);
     return [{
-      card, canvas, context, phase,
+      card, canvas, context, phase, surface: canvas.parentElement,
       color: style.getPropertyValue('--field-line').trim(),
       detection: style.getPropertyValue('--field-detection').trim(),
       luminance: sampleMark(marks[canvas.dataset.field]),
       levels: new Uint8Array(columns * rows),
       bounds: card.getBoundingClientRect(),
-      pointer: { x: 0, y: 0, time: -Infinity },
+      offset: new Float32Array(columns * rows * 2),
+      velocity: new Float32Array(columns * rows * 2),
+      waveActive: false,
+      transform: '',
+      tilt: {
+        x: { position: 0, velocity: 0, target: 0 },
+        y: { position: 0, velocity: 0, target: 0 },
+        lift: { position: 0, velocity: 0, target: 5 },
+      },
+      lastPointer: null,
       pendingPointer: null,
       hovered: false,
       focused: false,
@@ -193,22 +291,20 @@
   const control = document.querySelector('.motion-control');
   let moving = !preference.matches;
   let frame = 0;
+  let previousFrame = null;
   let renderedDpr = window.devicePixelRatio;
 
   function refresh(now) {
     frame = 0;
     renderedDpr = window.devicePixelRatio;
+    const seconds = previousFrame === null ? 1 / 60 : Math.min((now - previousFrame) / 1000, 0.05);
+    previousFrame = moving ? now : null;
+    const lineSpring = springResponse(56, 7.6, seconds);
+    const cardSpring = springResponse(120, 13, seconds);
     for (const field of fields) {
-      if (field.pendingPointer) {
-        const bounds = field.card.getBoundingClientRect();
-        const x = field.pendingPointer.clientX - bounds.left;
-        const y = field.pendingPointer.clientY - bounds.top;
-        if (field.pendingPointer.force || Math.hypot(x - field.pointer.x, y - field.pointer.y) > 2) {
-          field.pointer = { x, y, time: now };
-        }
-        field.pendingPointer = null;
-      }
-      render(field, now, moving);
+      const sweep = moving ? takePointer(field) : null;
+      if (moving) updateTilt(field, cardSpring);
+      render(field, now, moving, lineSpring, sweep);
     }
     if (moving) schedule();
   }
@@ -219,6 +315,18 @@
 
   function setMotion(value) {
     moving = value;
+    if (!moving) {
+      previousFrame = null;
+      for (const field of fields) {
+        field.pendingPointer = field.lastPointer = null;
+        field.waveActive = false;
+        field.offset.fill(0);
+        field.velocity.fill(0);
+        for (const axis of Object.values(field.tilt)) axis.position = axis.velocity = 0;
+        field.surface.style.removeProperty('transform');
+        field.transform = '';
+      }
+    }
     control.setAttribute('aria-pressed', String(value));
     schedule();
   }
@@ -234,7 +342,9 @@
     const { card, canvas } = field;
     resize.observe(canvas, { box: 'device-pixel-content-box' });
     const queuePointer = (event, force = false) => {
-      field.pendingPointer = { clientX: event.clientX, clientY: event.clientY, force };
+      if (moving) {
+        field.pendingPointer = { clientX: event.clientX, clientY: event.clientY, force: force || field.pendingPointer?.force };
+      }
       schedule();
     };
     card.addEventListener('pointerenter', event => {
@@ -249,6 +359,7 @@
     card.addEventListener('pointerdown', event => queuePointer(event, true));
     card.addEventListener('pointerleave', () => {
       field.hovered = false;
+      field.pendingPointer = field.lastPointer = null;
       schedule();
     });
     card.addEventListener('focus', () => {
@@ -282,6 +393,7 @@
     if (document.hidden) {
       cancelAnimationFrame(frame);
       frame = 0;
+      previousFrame = null;
     } else {
       schedule();
     }

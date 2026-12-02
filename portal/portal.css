@@ -101,21 +101,27 @@ a { color: inherit; }
 }
 
 .field-card {
+  display: grid;
+  aspect-ratio: 0.70;
+  width: 100%;
+  min-width: 0;
+  min-height: 460px;
+  border-radius: 17px;
+  color: var(--card-text);
+  text-decoration: none;
+}
+
+.field-surface {
   position: relative;
   isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  aspect-ratio: 0.70;
-  width: 100%;
-  min-width: 0;
-  min-height: 460px;
   overflow: hidden;
   padding: 28px;
-  border-radius: 17px;
-  color: var(--card-text);
+  border-radius: inherit;
   background: var(--card-ground);
-  text-decoration: none;
+  pointer-events: none;
 }
 
 .field-card-digital {
@@ -177,7 +183,7 @@ a { color: inherit; }
 .motion-control:is(:hover, :focus-visible) { border-color: var(--detection-blue); }
 
 @media (hover: hover) {
-  .field-card:hover { box-shadow: 0 12px 32px rgba(32, 34, 32, 0.08); }
+  .field-card:hover .field-surface { box-shadow: 0 12px 32px rgba(32, 34, 32, 0.08); }
 }
 
 footer.container { padding-bottom: 48px; }
