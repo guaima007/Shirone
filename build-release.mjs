@@ -246,7 +246,9 @@ const archivedPosts = [
   ['integrated-op-amps', 'op-amp-linear-nonlinear'],
   ['basic-amplifiers', 'darlington-input-resistance'],
   ['basic-amplifiers', 'common-emitter-resistor-bandwidth'],
+  ['basic-amplifiers', 'multistage-amplifier-constant-current-ocl'],
   ['power-amplifiers', 'bjt-power-dissipation'],
+  ['power-amplifiers', 'multistage-amplifier-constant-current-ocl'],
   ['dc-power', 'rectifier-capacitor-filter'],
   ['combinational-logic', 'combinational-logic-static-hazard'],
   ['combinational-logic', '74ls139-decoder-logic'],
@@ -262,6 +264,16 @@ for (const [chapter, slug] of archivedPosts) {
     throw Error(`The article ${slug} is missing from its chapter ${chapter}`);
   }
 }
+const multistagePage = read('dist/posts/multistage-amplifier-constant-current-ocl/index.html');
+for (const figure of ['multistage-amplifier-question.webp', 'ocl-crossover-waveforms.webp']) {
+  if (!multistagePage.includes('/' + figureDirectory + '/' + figure)) {
+    throw Error('Missing multistage amplifier figure: ' + figure);
+  }
+}
+if (!multistagePage.includes('class="katex-display"') || multistagePage.includes('class="katex-error"')) {
+  throw Error('Multistage amplifier equations did not render');
+}
+console.log('Verified multistage amplifier article in both chapters, its equations and two figures.');
 const dividerSlug = '74ls161-counter-frequency-divider';
 const detectorPage = read('dist/posts/mealy-moore-sequence-detector/index.html');
 for (const figure of ['mealy-states', 'mealy-circuit', 'moore-states', 'moore-circuit', 'timing']) {
