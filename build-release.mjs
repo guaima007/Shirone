@@ -149,20 +149,14 @@ const originalPage='src/pages/[...page].astro', blogPage='src/pages/blog/[...pag
 write(blogPage,read(originalPage)
   .replace('"../layouts/MainGridLayout.astro"','"@layouts/MainGridLayout.astro"')
   .replace('"../utils/content-utils"','"@utils/content-utils"'));
-edit(blogPage, 'import Pagination', 'import ExploreEntry from "@components/ExploreEntry.astro";\nimport Pagination');
-edit(blogPage, '<PostPage page={page}>', '{page.currentPage === 1 && <ExploreEntry />}\n    <PostPage page={page}>');
 rmSync(join(theme,originalPage));
 edit('src/integration/index.ts','sitemap({','sitemap({\n          customPages: ["https://www.ymhzone.xyz/"],');
 
 write('src/pages/blog/circuits.astro',readFileSync('circuits.astro'));
-for (const [source, destination] of [
-  ['ExploreEntry.astro', 'src/components/ExploreEntry.astro'],
-  ['explore.astro', 'src/pages/blog/explore.astro'],
-  ['explore.css', 'src/styles/blog-explore.css'],
-  ['explore.js', 'public/blog-explore.js'],
-]) {
-  write(destination, readFileSync(join('blog-explore', source)));
-}
+const bannerStage = 'src/components/organisms/BannerStage.astro';
+write('src/components/molecules/BlogWordmark.astro', readFileSync('blog-visual/BlogWordmark.astro'));
+edit(bannerStage, 'import BannerWaves', 'import BlogWordmark from "@components/molecules/BlogWordmark.astro";\nimport BannerWaves');
+edit(bannerStage, '<h1>{siteConfig.banner.homeText.title}</h1>', '<BlogWordmark />\n\t\t\t<h1>{siteConfig.banner.homeText.title}</h1>');
 cpSync('portal/fonts/portal', join(theme, 'public/fonts/portal'), { recursive: true });
 
 const requestOptions = {signal:AbortSignal.timeout(20000)};
@@ -225,17 +219,19 @@ for (const file of ['portal.css', 'portal-line-field.js']) {
   write('dist/' + file, readFileSync(join('portal', file)));
 }
 const required=['blog/index.html','blog/circuits/index.html','archive/index.html','about/index.html','friends/index.html','devices/index.html','rss.xml','828/index.html','828/media/095.webp',...readdirSync(join(theme,'src/content/posts')).filter(n=>n.endsWith('.md')).map(n=>'posts/'+n.slice(0,-3)+'/index.html')];
-required.push('blog/explore/index.html', 'blog-explore.js', 'fonts/portal/sora.woff', 'fonts/portal/space-mono.woff');
+required.push('fonts/portal/sora.woff', 'fonts/portal/space-mono.woff');
 required.push(...figures.map(filename => join(figureDirectory, filename)));
 for(const file of required)if(!existsSync(join(dist,file)))throw Error('Missing published route: '+file);
 if(existsSync(join(dist,'politics'))||existsSync(join(dist,'assets/politics')))throw Error('Politics route unexpectedly restored');
-if(!read('dist/blog/index.html').includes('Fisheries'))throw Error('Blog content not applied');
-const explore = read('dist/blog/explore/index.html');
-if (!read('dist/blog/index.html').includes('href="/blog/explore/"') ||
-    !explore.includes('src="/blog-explore.js"') ||
-    !explore.includes('data-post="fisheries-esp32-2026"') ||
-    !explore.includes('data-bookmark')) {
-  throw Error('Missing explore entry, post timeline, or reading list');
+const blogIndex = read('dist/blog/index.html');
+if (!blogIndex.includes('Fisheries')) throw Error('Blog content not applied');
+if (!blogIndex.includes('class="ymhz-wordmark"') || !blogIndex.includes('領域展開') ||
+    !blogIndex.includes('/assets/portal/gojo.webp')) {
+  throw Error('Missing blog wordmark, title, or banner art');
+}
+if (blogIndex.includes('/blog/explore/') || existsSync(join(dist, 'blog/explore')) ||
+    existsSync(join(dist, 'blog-explore.js'))) {
+  throw Error('Removed Explore feature is still present');
 }
 const circuitsArchive = read('dist/blog/circuits/index.html');
 for (const subject of ['digital', 'analog']) {

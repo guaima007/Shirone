@@ -1,0 +1,180 @@
+<div class="ymhz-wordmark" role="img" aria-label="YMHZ">
+  <div class="ymhz-wordmark__faces" aria-hidden="true">
+    <span class="ymhz-wordmark__glyph ymhz-wordmark__glyph--y"></span>
+    <span class="ymhz-wordmark__glyph ymhz-wordmark__glyph--m"></span>
+    <span class="ymhz-wordmark__glyph ymhz-wordmark__glyph--h"></span>
+    <span class="ymhz-wordmark__glyph ymhz-wordmark__glyph--z"></span>
+  </div>
+  <span class="ymhz-wordmark__fallback" aria-hidden="true">YMHZ</span>
+</div>
+
+<script>
+  const mark = document.querySelector<HTMLElement>('.ymhz-wordmark');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame = 0;
+
+  function rest() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    mark?.style.removeProperty('--ymhz-light-x');
+    mark?.style.removeProperty('--ymhz-light-y');
+  }
+
+  mark?.addEventListener('pointermove', event => {
+    if (!mark || event.pointerType !== 'mouse' || reduceMotion.matches ||
+        document.documentElement.classList.contains('motion-reduced')) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const bounds = mark.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      mark.style.setProperty('--ymhz-light-x', `${x * 100}%`);
+      mark.style.setProperty('--ymhz-light-y', `${y * 100}%`);
+    });
+  }, { passive: true });
+
+  mark?.addEventListener('pointerleave', rest);
+  mark?.addEventListener('pointercancel', rest);
+  reduceMotion.addEventListener('change', rest);
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'Blog Sora';
+    src: url('/fonts/portal/sora.woff') format('woff');
+    font-weight: 400 500;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Blog Space Mono';
+    src: url('/fonts/portal/space-mono.woff') format('woff');
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  #banner-wrapper .banner-stage__copy--home {
+    --ymhz-ink: #f3efe8;
+    --ymhz-red: #ff2e4c;
+    align-items: flex-start;
+    padding: 5.5rem max(4vw, calc((100% - 76rem) / 2)) 3.75rem;
+    text-align: left;
+  }
+
+  #banner-wrapper .banner-stage__copy--home::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #0b0b0ee8 0%, #0b0b0e8c 28%, #0b0b0e18 48%, transparent 63%);
+    content: '';
+  }
+
+  #banner-wrapper .banner-stage__copy--home h1 {
+    margin-block-start: .95rem;
+    color: var(--ymhz-ink);
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    font-size: clamp(1.9rem, 3.4vw, 3.3rem);
+    font-weight: 700;
+    letter-spacing: .085em;
+    text-shadow: 0 2px 20px #0b0b0e, 0 2px 6px #0b0b0e;
+  }
+
+  #banner-wrapper .banner-stage__copy--home p {
+    margin-block-start: .55rem;
+    color: var(--ymhz-ink);
+    font-family: 'Blog Sora', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    font-size: clamp(.875rem, 1.2vw, 1.05rem);
+    line-height: 1.5;
+    letter-spacing: .07em;
+  }
+
+  .ymhz-wordmark {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+    width: min(36vw, 30rem);
+    padding: .6rem 1.15rem .95rem .6rem;
+    background:
+      linear-gradient(90deg, var(--ymhz-red) 2.7rem, #f3efe840 2.7rem, transparent 97%) top left / 100% 1px no-repeat,
+      linear-gradient(180deg, var(--ymhz-red) 1.2rem, #f3efe832 1.2rem, transparent) top left / 1px 100% no-repeat;
+    pointer-events: auto;
+  }
+
+  .ymhz-wordmark::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(#f3efe81c 1px, transparent 1px), linear-gradient(90deg, #f3efe81c 1px, transparent 1px);
+    background-size: clamp(9px, 1.15vw, 16px) clamp(9px, 1.15vw, 16px);
+    mask-image: linear-gradient(112deg, black, transparent 87%);
+    content: '';
+  }
+
+  .ymhz-wordmark__faces {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3%;
+    filter: drop-shadow(1px 1px 0 #e26576) drop-shadow(2px 2px 0 #642d43) drop-shadow(3px 3px 0 #3d1b32) drop-shadow(4px 4px 0 #1d1321) drop-shadow(0 9px 14px #0b0b0eb0);
+  }
+
+  .ymhz-wordmark__glyph {
+    display: block;
+    aspect-ratio: 1 / 1.04;
+    clip-path: polygon(var(--ymhz-shape));
+    background:
+      repeating-linear-gradient(132deg, transparent 0 4px, #3c183c38 4px 5px),
+      radial-gradient(ellipse 250% 120% at calc(var(--ymhz-light-x, 36%) * 4.4 - var(--ymhz-column)) var(--ymhz-light-y, 24%), #fff5ec 0%, #ffb3bb 20%, #ff2e4c80 43%, transparent 75%),
+      linear-gradient(155deg, #f3efe8 12%, #d6a0a8 75%, #c37b8b);
+  }
+
+  .ymhz-wordmark__glyph--y {
+    --ymhz-column: 0%;
+    --ymhz-shape: 0 0, 26% 0, 26% 21%, 50% 45%, 74% 21%, 74% 0, 100% 0, 100% 33%, 63% 65%, 63% 100%, 37% 100%, 37% 65%, 0 33%;
+  }
+  .ymhz-wordmark__glyph--m {
+    --ymhz-column: 114%;
+    --ymhz-shape: 0 14%, 14% 0, 34% 0, 50% 23%, 66% 0, 86% 0, 100% 14%, 100% 100%, 74% 100%, 74% 39%, 50% 66%, 26% 39%, 26% 100%, 0 100%;
+  }
+  .ymhz-wordmark__glyph--h {
+    --ymhz-column: 228%;
+    --ymhz-shape: 0 0, 27% 0, 27% 37%, 73% 37%, 73% 0, 100% 0, 100% 86%, 86% 100%, 73% 100%, 73% 63%, 27% 63%, 27% 100%, 0 100%;
+  }
+  .ymhz-wordmark__glyph--z {
+    --ymhz-column: 342%;
+    --ymhz-shape: 14% 0, 100% 0, 100% 22%, 38% 75%, 100% 75%, 100% 100%, 0 100%, 0 76%, 62% 25%, 0 25%, 0 14%;
+  }
+
+  .ymhz-wordmark__fallback { display: none; }
+
+  @media (max-width: 1023.98px) {
+    #banner-wrapper .banner-stage__copy--home {
+      align-items: center;
+      justify-content: flex-end;
+      padding: 4rem 1.25rem clamp(3.25rem, 10vh, 6rem);
+      text-align: center;
+    }
+
+    #banner-wrapper .banner-stage__copy--home::before {
+      background: linear-gradient(0deg, #0b0b0edc, #0b0b0e75 44%, transparent 68%);
+    }
+
+    .ymhz-wordmark { width: min(73vw, 22rem); }
+    #banner-wrapper .banner-stage__copy--home h1 { margin-block-start: .7rem; }
+  }
+
+  html.motion-reduced .ymhz-wordmark { --ymhz-light-x: 36% !important; --ymhz-light-y: 24% !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ymhz-wordmark { --ymhz-light-x: 36% !important; --ymhz-light-y: 24% !important; }
+  }
+
+  @media (forced-colors: active) {
+    .ymhz-wordmark__faces { display: none; }
+    .ymhz-wordmark__fallback {
+      display: block;
+      font: 400 clamp(2.5rem, 7vw, 5rem)/1 'Blog Space Mono', monospace;
+      letter-spacing: .05em;
+    }
+  }
+</style>
