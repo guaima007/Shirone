@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="320" viewBox="0 0 920 320" role="img" aria-labelledby="title desc">
+  <title id="title">权电流 DAC 的发射极 R–2R 等效网络</title>
+  <desc id="desc">六支路电阻上端等电位。参考支路与最高位同接 A，最低位与末端同接 D。A、B、C、D 之间各串一个 R。</desc>
+  <rect width="920" height="320" rx="14" fill="#fbfaf8"/>
+  <defs>
+    <g id="branch" fill="none" stroke="#253444" stroke-width="3">
+      <path d="M0 74v66m0 48v48"/>
+      <rect x="-9" y="140" width="18" height="48" fill="#fff"/>
+    </g>
+    <g id="link" stroke="#253444" stroke-width="3" fill="#fff">
+      <path d="M0 236h64m42 0h64"/>
+      <rect x="64" y="228" width="42" height="16"/>
+    </g>
+    <circle id="dot" r="4.5" fill="#253444"/>
+  </defs>
+  <g font-family="system-ui, sans-serif" fill="#253444">
+    <text x="46" y="44" font-size="22">发射极等电位线</text>
+    <path d="M80 74H841 M45 236H210 M720 236H841" stroke="#253444" stroke-width="3" fill="none"/>
+    <g>
+      <use href="#branch" x="80"/><use href="#branch" x="210"/>
+      <use href="#branch" x="380"/><use href="#branch" x="550"/>
+      <use href="#branch" x="720"/><use href="#branch" x="841"/>
+      <use href="#link" x="210"/><use href="#link" x="380"/><use href="#link" x="550"/>
+    </g>
+    <g font-size="21" font-weight="600" fill="#713f62">
+      <text x="91" y="112">参考</text><text x="222" y="112">I₃</text><text x="392" y="112">I₂</text>
+      <text x="562" y="112">I₁</text><text x="732" y="112">I₀</text><text x="852" y="112">末端</text>
+    </g>
+    <g font-size="20">
+      <text x="98" y="172">2R</text><text x="228" y="172">2R</text><text x="398" y="172">2R</text>
+      <text x="568" y="172">2R</text><text x="738" y="172">2R</text><text x="859" y="172">2R</text>
+      <g text-anchor="middle"><text x="295" y="216">R</text><text x="465" y="216">R</text><text x="635" y="216">R</text></g>
+    </g>
+    <g>
+      <use href="#dot" x="210" y="74"/><use href="#dot" x="380" y="74"/>
+      <use href="#dot" x="550" y="74"/><use href="#dot" x="720" y="74"/>
+      <use href="#dot" x="80" y="236"/><use href="#dot" x="210" y="236"/>
+      <use href="#dot" x="380" y="236"/><use href="#dot" x="550" y="236"/><use href="#dot" x="720" y="236"/>
+    </g>
+    <circle cx="40" cy="236" r="5" fill="#fff" stroke="#253444" stroke-width="3"/>
+    <g font-size="21" text-anchor="middle" font-weight="600">
+      <text x="210" y="278">A</text><text x="380" y="278">B</text><text x="550" y="278">C</text><text x="720" y="278">D</text>
+    </g>
+    <text x="29" y="278" font-size="18">A₂ 输出</text>
+  </g>
+</svg>

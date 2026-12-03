@@ -283,6 +283,7 @@ const archivedPosts = [
   ['sequential-logic', 'mealy-moore-sequence-detector'],
   ['pulse-waveforms', 'schmitt-trigger-555-triangle-wave'],
   ['digital-to-analog', 'two-stage-weighted-resistor-dac'],
+  ['digital-to-analog', 'weighted-current-dac'],
 ];
 for (const [chapter, slug] of archivedPosts) {
   const chapterStart = circuitsArchive.indexOf(`id="${chapter}"`);
@@ -291,6 +292,16 @@ for (const [chapter, slug] of archivedPosts) {
     throw Error(`The article ${slug} is missing from its chapter ${chapter}`);
   }
 }
+const weightedCurrentPage = read('dist/posts/weighted-current-dac/index.html');
+for (const figure of ['weighted-current-dac-question.webp', 'weighted-current-dac-ladder.svg']) {
+  if (!weightedCurrentPage.includes('/' + figureDirectory + '/' + figure)) {
+    throw Error('Missing weighted-current DAC figure: ' + figure);
+  }
+}
+if (!weightedCurrentPage.includes('class="katex-display"') || weightedCurrentPage.includes('class="katex-error"')) {
+  throw Error('Weighted-current DAC equations did not render');
+}
+console.log('Verified weighted-current DAC chapter entry, figures and equations.');
 const multistagePage = read('dist/posts/multistage-amplifier-constant-current-ocl/index.html');
 for (const figure of ['multistage-amplifier-question.webp', 'ocl-crossover-waveforms.webp']) {
   if (!multistagePage.includes('/' + figureDirectory + '/' + figure)) {
