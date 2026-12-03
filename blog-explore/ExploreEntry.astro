@@ -1,0 +1,31 @@
+<a class="blog-explore-entry card-base" href="/blog/explore/" data-no-swup>
+  <span>
+    <strong>探索博客</strong>
+    <span class="blog-explore-entry__summary">项目、发布记录与稍后读</span>
+  </span>
+  <span aria-hidden="true">↗</span>
+</a>
+
+<style>
+  .blog-explore-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: .85rem 1.25rem;
+    border-inline-start: 3px solid #ff2e4c;
+    text-decoration: none;
+  }
+
+  .blog-explore-entry > span:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .125rem .75rem;
+  }
+
+  .blog-explore-entry__summary { font-size: .875rem; opacity: .8; }
+  .blog-explore-entry:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+  .blog-explore-entry:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+</style>
