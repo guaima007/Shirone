@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 454" role="img" aria-labelledby="title description">
+  <title id="title">74283 四位可控加减法逻辑功能接线图</title>
+  <desc id="description">A₁ 至 A₄ 各自接入同位引脚。四个异或门分别接 B₁、B₂、B₃、B₄，另一输入共接 M。异或门的输出 B′₁ 至 B′₄ 接入对应的 B 端。M 同时接 C₀。右侧输出 S₁ 至 S₄ 和 C₄。</desc>
+  <rect width="720" height="454" rx="14" fill="#f7fafc"/>
+  <rect x="449" y="30" width="171" height="406" rx="12" fill="#e5edf6" stroke="#34455b" stroke-width="2"/>
+  <g fill="none" stroke="#a3460a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M58 67V416H449"/>
+    <path d="M58 130H242 M58 206H242 M58 282H242 M58 358H242"/>
+  </g>
+  <g fill="#a3460a">
+    <circle cx="58" cy="130" r="4"/>
+    <circle cx="58" cy="206" r="4"/>
+    <circle cx="58" cy="282" r="4"/>
+    <circle cx="58" cy="358" r="4"/>
+  </g>
+  <g fill="none" stroke="#27384e" stroke-width="2.25" stroke-linecap="round">
+    <path d="M153 84H449 M153 160H449 M153 236H449 M153 312H449"/>
+    <path d="M153 112H242 M153 188H242 M153 264H242 M153 340H242"/>
+    <path d="M308 121H449 M308 197H449 M308 273H449 M308 349H449"/>
+    <path d="M620 103H666 M620 179H666 M620 255H666 M620 331H666 M620 416H666"/>
+  </g>
+  <g fill="#fff" stroke="#27384e" stroke-width="2">
+    <rect x="242" y="102" width="66" height="38" rx="5"/>
+    <rect x="242" y="178" width="66" height="38" rx="5"/>
+    <rect x="242" y="254" width="66" height="38" rx="5"/>
+    <rect x="242" y="330" width="66" height="38" rx="5"/>
+  </g>
+  <g fill="#172537" font-family="system-ui, sans-serif" font-size="18" dominant-baseline="middle">
+    <text x="58" y="53" fill="#973f08" text-anchor="middle" font-weight="700">M</text>
+    <text x="534" y="53" font-size="23" text-anchor="middle" font-weight="700">74283</text>
+    <g text-anchor="end">
+      <text x="143" y="84">A₁</text><text x="143" y="112">B₁</text>
+      <text x="143" y="160">A₂</text><text x="143" y="188">B₂</text>
+      <text x="143" y="236">A₃</text><text x="143" y="264">B₃</text>
+      <text x="143" y="312">A₄</text><text x="143" y="340">B₄</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="275" y="121">XOR</text><text x="275" y="197">XOR</text>
+      <text x="275" y="273">XOR</text><text x="275" y="349">XOR</text>
+      <text x="375" y="108">B′₁</text><text x="375" y="184">B′₂</text>
+      <text x="375" y="260">B′₃</text><text x="375" y="336">B′₄</text>
+    </g>
+    <g>
+      <text x="462" y="84">A₁</text><text x="462" y="121">B₁</text>
+      <text x="462" y="160">A₂</text><text x="462" y="197">B₂</text>
+      <text x="462" y="236">A₃</text><text x="462" y="273">B₃</text>
+      <text x="462" y="312">A₄</text><text x="462" y="349">B₄</text>
+      <text x="462" y="416">C₀</text>
+      <text x="677" y="103">S₁</text><text x="677" y="179">S₂</text>
+      <text x="677" y="255">S₃</text><text x="677" y="331">S₄</text>
+      <text x="677" y="416">C₄</text>
+    </g>
+  </g>
+</svg>
