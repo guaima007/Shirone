@@ -3,15 +3,23 @@
   const motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
   const overlayId = 'cursed-cursor';
   const stateAttribute = 'data-cursed-cursor-ready';
-  if (document.documentElement.hasAttribute(stateAttribute)) return;
+  const activeAttribute = 'data-cursed-cursor-active';
+  const root = document.documentElement;
+  if (root.hasAttribute(stateAttribute)) return;
 
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   if (!context) return;
-  document.documentElement.setAttribute(stateAttribute, '');
+  root.setAttribute(stateAttribute, '');
   canvas.id = overlayId;
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9998';
+
+  const cursorStyle = document.createElement('style');
+  cursorStyle.textContent = `@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+    html[${activeAttribute}], html[${activeAttribute}] * { cursor: none !important; }
+  }`;
+  document.head.append(cursorStyle);
 
   const red = '255, 62, 96';
   const blue = '68, 163, 255';
@@ -118,7 +126,10 @@
 
   function render(now) {
     frame = 0;
-    if (!pointer || !enabled()) return;
+    if (!pointer || !enabled()) {
+      reset();
+      return;
+    }
     const seconds = previousTime ? Math.min((now - previousTime) / 1000, 0.05) : 1 / 60;
     previousTime = now;
     const follow = 1 - Math.exp(-44 * seconds);
@@ -150,6 +161,15 @@
     orb(sprites.red, sample.red.x, sample.red.y, 15, 0.93 * (1 - fusion));
     orb(sprites.blue, sample.blue.x, sample.blue.y, 15, 0.93 * (1 - fusion));
     orb(sprites.purple, center.x, center.y, 21 + 2 * Math.sin(now * 0.017), fusion);
+    // The orbs ease toward the pointer; the center dot marks the actual hit position.
+    context.beginPath();
+    context.arc(pointer.x, pointer.y, 2, 0, fullCircle);
+    context.strokeStyle = '#161123';
+    context.lineWidth = 1.6;
+    context.stroke();
+    context.fillStyle = '#faf4ff';
+    context.fill();
+    root.toggleAttribute(activeAttribute, true);
     frame = requestAnimationFrame(render);
   }
 
@@ -168,6 +188,7 @@
 
   function reset() {
     cancelAnimationFrame(frame);
+    root.removeAttribute(activeAttribute);
     frame = previousTime = fusion = 0;
     lastCast = -Infinity;
     pointer = center = undefined;
@@ -183,6 +204,10 @@
     followPointer(event);
   }, passive);
   window.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse') {
+      reset();
+      return;
+    }
     if (event.button !== 0 || !followPointer(event)) return;
     pressed = true;
     lastCast = performance.now();
