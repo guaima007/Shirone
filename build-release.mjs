@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { loadContributionCalendar } from './blog-visual/github-contributions.mjs';
 
 const themeRevision = 'ab978f122de0d552f7302f6ccf88489402263c6a';
 const live = 'https://mizuki-jp28i3ybw-guaima007s-projects.vercel.app';
@@ -149,6 +150,12 @@ const originalPage='src/pages/[...page].astro', blogPage='src/pages/blog/[...pag
 write(blogPage,read(originalPage)
   .replace('"../layouts/MainGridLayout.astro"','"@layouts/MainGridLayout.astro"')
   .replace('"../utils/content-utils"','"@utils/content-utils"'));
+write('src/components/molecules/GitHubHeatmap.astro', readFileSync('blog-visual/GitHubHeatmap.astro'));
+edit(blogPage, 'import Pagination', 'import GitHubHeatmap from "@components/molecules/GitHubHeatmap.astro";\nimport Pagination');
+edit(blogPage, '<PostPage page={page}>', '{page.currentPage === 1 && <GitHubHeatmap />}\n    <PostPage page={page}>');
+const contributionSnapshot = JSON.parse(readFileSync('blog-visual/github-contributions.json', 'utf8'));
+const contributionCalendar = await loadContributionCalendar(contributionSnapshot);
+write('src/data/github-contributions.json', JSON.stringify(contributionCalendar));
 rmSync(join(theme,originalPage));
 edit('src/integration/index.ts','sitemap({','sitemap({\n          customPages: ["https://www.ymhzone.xyz/"],');
 
@@ -228,6 +235,11 @@ if (!blogIndex.includes('Fisheries')) throw Error('Blog content not applied');
 if (!blogIndex.includes('class="ymhz-wordmark"') || !blogIndex.includes('領域展開') ||
     !blogIndex.includes('/assets/portal/gojo.webp')) {
   throw Error('Missing blog wordmark, title, or banner art');
+}
+const heatmap = blogIndex.match(/<section\b[^>]*\bdata-github-heatmap\b[\s\S]*?<\/section>/)?.[0] ?? '';
+if ((heatmap.match(/\bdata-date="\d{4}-\d{2}-\d{2}"/g) ?? []).length !== 365 ||
+    !heatmap.includes('https://github.com/' + contributionCalendar.account)) {
+  throw Error('Missing GitHub contribution calendar on the blog homepage');
 }
 if (blogIndex.includes('/blog/explore/') || existsSync(join(dist, 'blog/explore')) ||
     existsSync(join(dist, 'blog-explore.js'))) {

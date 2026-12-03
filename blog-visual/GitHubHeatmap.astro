@@ -1,0 +1,144 @@
+---
+import activity from "@/data/github-contributions.json";
+
+const day = 86_400_000;
+const start = Date.parse(activity.start);
+const end = Date.parse(activity.end);
+const weekdayOffset = new Date(start).getUTCDay();
+const days = Array.from({ length: (end - start) / day + 1 }, (_, index) => {
+  const date = new Date(start + index * day).toISOString().slice(0, 10);
+  const count = (activity.counts as Record<string, number>)[date] ?? 0;
+  const level = [1, 2, 4, 8].filter(threshold => count >= threshold).length;
+  return { date, count, level };
+});
+const weeks = Math.ceil((weekdayOffset + days.length) / 7);
+const total = new Intl.NumberFormat('zh-CN').format(days.reduce((sum, date) => sum + date.count, 0));
+const months = days.flatMap(({ date }, index) => {
+  if (index !== 0 && date.slice(-2) !== '01') return [];
+  const column = Math.floor((index + weekdayOffset) / 7) + 1;
+  return [{ label: `${Number(date.slice(5, 7))}月`, column, span: Math.min(3, weeks - column + 1) }];
+});
+const monthLabels = months.filter((month, index) => index !== 0 || months[1].column - month.column >= 3);
+const profile = `https://github.com/${activity.account}`;
+---
+
+<section class="card-base github-heatmap" aria-labelledby="github-heatmap-title" data-github-heatmap>
+  <header class="github-heatmap__header">
+    <h2 id="github-heatmap-title">GitHub 贡献</h2>
+    <a class="github-heatmap__profile" href={profile} rel="me" aria-label={`${activity.account} 的 GitHub 主页`}>@{activity.account} <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="github-heatmap__scroll" role="region" tabindex="0" aria-label="每日贡献热力图，可横向滚动">
+    <div class="github-heatmap__board">
+      <div class="github-heatmap__months" style={`--contribution-weeks: ${weeks}`} aria-hidden="true">
+        {monthLabels.map(month => <span class:list={[month.span < 3 && 'github-heatmap__month--edge']} style={`grid-column: ${month.column} / span ${month.span}`}>{month.label}</span>)}
+      </div>
+      <table class="github-heatmap__table" aria-label="每日 GitHub 贡献次数">
+        <tbody>
+          {Array.from({ length: 7 }, (_, weekday) => (
+            <tr>
+              {Array.from({ length: weeks }, (_, week) => {
+                const entry = days[week * 7 + weekday - weekdayOffset];
+                const label = entry && `${entry.date}，${entry.count} 次贡献`;
+                return (
+                  <td aria-hidden={!entry} title={label || undefined}>
+                    {entry && <span class="github-heatmap__tile" data-level={entry.level} data-date={entry.date}><span class="sr-only">{label}</span></span>}
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <footer class="github-heatmap__footer">
+    <p class="github-heatmap__summary"><strong>{total} 次贡献</strong><span>{activity.start} 至 {activity.end}</span></p>
+    <div class="github-heatmap__legend" aria-label="颜色由暗到亮表示贡献次数增加">
+      <span aria-hidden="true">少</span>
+      {[0, 1, 2, 3, 4].map(level => <span class="github-heatmap__tile" data-level={level} aria-hidden="true"></span>)}
+      <span aria-hidden="true">多</span>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .github-heatmap {
+    --heatmap-ink: #f3efe8;
+    --heatmap-muted: #c0b3c5;
+    --heatmap-gap: 3px;
+    --heatmap-empty: #362936;
+    --heatmap-low: #9b455f;
+    --heatmap-medium: #c2526b;
+    --heatmap-high: #f56c84;
+    --heatmap-peak: #ffc0c8;
+    position: relative;
+    display: block;
+    min-width: 0;
+    margin-bottom: 1rem;
+    padding: clamp(.85rem, 2vw, 1.35rem);
+    overflow: hidden;
+    border: 1px solid #603745;
+    background: linear-gradient(140deg, #211720, #151218 60%, #18131c);
+    color: var(--heatmap-ink);
+  }
+
+  .github-heatmap__header, .github-heatmap__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .35rem .9rem;
+  }
+
+  .github-heatmap__header h2 { margin: 0; color: var(--heatmap-ink); font-size: 1rem; font-weight: 650; }
+  .github-heatmap__profile { color: #ffc0c8; font: .75rem/1.35 var(--font-mono, ui-monospace), monospace; text-underline-offset: .2em; }
+  .github-heatmap__profile:hover { text-decoration: underline; }
+  .github-heatmap :is(a, [tabindex]):focus-visible { outline: 2px solid #ffc0c8; outline-offset: 3px; }
+
+  .github-heatmap__scroll {
+    max-width: 100%;
+    margin-block: .7rem .45rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #80536f #241d2b;
+    /* Show recent weeks first when the grid scrolls on small screens. */
+    direction: rtl;
+  }
+
+  .github-heatmap__board { min-width: 548px; padding-bottom: 3px; direction: ltr; }
+  .github-heatmap__months {
+    display: grid;
+    grid-template-columns: repeat(var(--contribution-weeks), minmax(0, 1fr));
+    gap: 0 var(--heatmap-gap);
+    padding-inline: var(--heatmap-gap);
+    margin-bottom: .15rem;
+    color: var(--heatmap-muted);
+    font: .68rem/1.3 var(--font-mono, ui-monospace), monospace;
+    white-space: nowrap;
+  }
+  .github-heatmap__months span { grid-row: 1; }
+  .github-heatmap__month--edge { justify-self: end; }
+
+  .github-heatmap__table {
+    width: 100%;
+    margin: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: var(--heatmap-gap);
+  }
+
+  .github-heatmap__table td { padding: 0; }
+  .github-heatmap__tile { display: block; width: 100%; aspect-ratio: 1; border-radius: 2px; background: var(--heatmap-empty); }
+  .github-heatmap__table td:not([aria-hidden="true"]):hover .github-heatmap__tile { outline: 1px solid #ffe0e5; }
+  .github-heatmap__tile[data-level="1"] { background: var(--heatmap-low); }
+  .github-heatmap__tile[data-level="2"] { background: var(--heatmap-medium); }
+  .github-heatmap__tile[data-level="3"] { background: var(--heatmap-high); }
+  .github-heatmap__tile[data-level="4"] { background: var(--heatmap-peak); }
+
+  .github-heatmap__summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .55rem; margin: 0; font-size: .75rem; color: var(--heatmap-muted); }
+  .github-heatmap__summary strong { color: var(--heatmap-ink); font-weight: 600; }
+  .github-heatmap__legend { display: inline-flex; align-items: center; gap: 4px; font-size: .69rem; color: var(--heatmap-muted); }
+  .github-heatmap__legend .github-heatmap__tile { width: .53rem; }
+</style>
+
