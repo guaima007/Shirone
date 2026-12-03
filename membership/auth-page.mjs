@@ -31,6 +31,7 @@ export function authPage({ app, action, destination, publishableKey }) {
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#18151e"><title>${heading} · YMHZ</title>
 <style>${authStyle}</style>
+${app === 'blog' ? '<script defer src="/__membership/cursed-cursor.js"></script>' : ''}
 ${action ? `<link rel="preconnect" href="${clerkOrigin}" crossorigin>
 <script defer crossorigin="anonymous" src="${clerkOrigin}/npm/@clerk/ui@1/dist/ui.browser.js"></script>
 <script defer crossorigin="anonymous" data-clerk-publishable-key="${escapeHtml(publishableKey)}" src="${clerkOrigin}/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>

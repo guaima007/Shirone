@@ -54,7 +54,9 @@ export function authorizeRequest({ app, authenticate, forward, sessionScript, au
     if (path === '/__membership/auth.js') {
       return respond(200, authScript, { 'Content-Type': 'text/javascript; charset=utf-8' });
     }
-    if (['/__membership/gojo.webp', '/__membership/gojo-mobile.webp'].includes(url.pathname)) {
+    const publicArt = ['/__membership/gojo.webp', '/__membership/gojo-mobile.webp'].includes(url.pathname);
+    const publicCursor = app === 'blog' && url.pathname === '/__membership/cursed-cursor.js';
+    if (publicArt || publicCursor) {
       return forward(new Headers());
     }
     const authRoute = /^\/(sign-in|sign-up)\/?$/.exec(path);

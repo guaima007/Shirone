@@ -50,6 +50,17 @@ test('themed forms preserve an internal return URL through signup and the hosted
   assert.equal((await gateway('blog')(new Request(blog + '/__membership/catalog.json'))).status, 401);
 });
 
+test('only the main site exposes the exact public cursor asset before sign-in', async () => {
+  const cursor = '/__membership/cursed-cursor.js';
+  const handle = gateway('blog');
+  assert.match(await (await handle(new Request(blog + '/'))).text(), /src="\/__membership\/cursed-cursor\.js"/);
+  assert.match(await (await handle(new Request(blog + '/sign-in'))).text(), /src="\/__membership\/cursed-cursor\.js"/);
+  assert.equal((await handle(new Request(blog + cursor))).status, 200);
+  assert.equal((await handle(new Request(blog + cursor + '/'))).status, 401);
+  assert.equal((await handle(new Request(blog + cursor, { method: 'POST' }))).status, 405);
+  assert.equal((await gateway('math')(new Request(math + cursor))).status, 401);
+});
+
 test('owners alone can access 828 pages and direct assets', async () => {
   const routes = ['/828', '/828/', '/828/catalog.json', '/828/export-pdf.js',
     '/828/vendor/pdf.min.mjs', '/%38%32%38/index.html', '//828/catalog.json'];
