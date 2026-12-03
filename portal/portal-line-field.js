@@ -7,24 +7,18 @@
   const tiltAngle = 5.5;
 
   const marks = {
-    digital: {
-      // A chip package with three pins on each side and an inset die.
-      silhouette: [
-        'M9 8H23Q24 8 24 9V23Q24 24 23 24H9Q8 24 8 23V9Q8 8 9 8Z',
-        'M10 3.5H12.3V8.5H10ZM14.85 3.5H17.15V8.5H14.85ZM19.7 3.5H22V8.5H19.7Z',
-        'M10 23.5H12.3V28.5H10ZM14.85 23.5H17.15V28.5H14.85ZM19.7 23.5H22V28.5H19.7Z',
-        'M3.5 10H8.5V12.3H3.5ZM3.5 14.85H8.5V17.15H3.5ZM3.5 19.7H8.5V22H3.5Z',
-        'M23.5 10H28.5V12.3H23.5ZM23.5 14.85H28.5V17.15H23.5ZM23.5 19.7H28.5V22H23.5Z',
-      ],
-      cutouts: 'M11.8 11.8H20.2V20.2H11.8Z',
+    professional: {
+      // A folded exam paper with a circuit trace and two terminals.
+      silhouette: ['M7.4 3.7H20.2L27 10.5V26.9Q27 28.5 25.4 28.5H7.4Q5 28.5 5 26.1V6.1Q5 3.7 7.4 3.7Z'],
+      cutouts: [
+        'M18.4 5.1H20.2V9.8H24.9V11.6H18.4Z',
+        'M10 13H16.8V20.1H21.3V22.3H14.6V15.2H10Z',
+        'M12 14.1A2 2 0 1 1 8 14.1A2 2 0 0 1 12 14.1ZM23.3 21.2A2 2 0 1 1 19.3 21.2A2 2 0 0 1 23.3 21.2Z',
+      ].join(' '),
     },
-    analog: {
-      // The op-amp triangle includes two input pins, an output and the polarity marks.
-      silhouette: [
-        'M7.5 4.7Q7.5 4.2 8.1 4.5L26.2 15.4Q27.2 16 26.2 16.6L8.1 27.5Q7.5 27.8 7.5 27.3Z',
-        'M2.8 10H8V12.4H2.8ZM2.8 19.6H8V22H2.8ZM24.2 14.8H29.2V17.2H24.2Z',
-      ],
-      cutouts: 'M10.25 10.55H15.35V12.3H10.25ZM12 17.35H13.7V19.1H15.5V20.8H13.7V22.55H12V20.8H10.2V19.1H12Z',
+    math: {
+      // A broad summation sign that stays legible on the coarse line grid.
+      silhouette: ['M5 4.8H27V10H14.2L20.6 16L14.2 22H27V27.2H5V22.8L12.6 16L5 9.2Z'],
     },
     blog: {
       // A fountain-pen nib with an open slit and circular vent.
@@ -36,7 +30,7 @@
     },
   };
 
-  function sampleMark({ silhouette, cutouts }) {
+  function sampleMark({ silhouette, cutouts = '' }) {
     const scratch = document.createElement('canvas');
     const size = columns * sampleSize;
     scratch.width = scratch.height = size;

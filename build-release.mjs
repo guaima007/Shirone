@@ -246,10 +246,11 @@ if (blogIndex.includes('/blog/explore/') || existsSync(join(dist, 'blog/explore'
   throw Error('Removed Explore feature is still present');
 }
 const circuitsArchive = read('dist/blog/circuits/index.html');
-for (const subject of ['digital', 'analog']) {
-  if (!portal.includes(`href="/blog/circuits/#${subject}"`) || !circuitsArchive.includes(`id="${subject}"`)) {
-    throw Error('Missing portal link or archive destination: ' + subject);
-  }
+const cardDestinations = [...portal.matchAll(/<a class="field-card [^"]+" href="([^"]+)"/g)].map(([, href]) => href);
+const expectedDestinations = ['/828/', 'https://880.ymhzone.xyz/', '/blog/'];
+if (cardDestinations.length !== expectedDestinations.length ||
+    expectedDestinations.some((href, index) => cardDestinations[index] !== href)) {
+  throw Error('Unexpected portal card destinations: ' + cardDestinations.join(', '));
 }
 const decoderPage = read('dist/posts/74ls139-decoder-logic/index.html');
 for (const marker of ['/blog/circuits/#combinational-logic', '74ls139-two-gates.svg', '74ls139-three-gates.svg', '门数核验']) {
