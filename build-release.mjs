@@ -276,6 +276,7 @@ const archivedPosts = [
   ['basic-amplifiers', 'multistage-amplifier-constant-current-ocl'],
   ['power-amplifiers', 'bjt-power-dissipation'],
   ['power-amplifiers', 'multistage-amplifier-constant-current-ocl'],
+  ['sine-wave-oscillators', 'wien-bridge-diode-stabilization'],
   ['dc-power', 'rectifier-capacitor-filter'],
   ['combinational-logic', 'combinational-logic-static-hazard'],
   ['combinational-logic', '74ls139-decoder-logic'],
@@ -294,6 +295,11 @@ for (const [chapter, slug] of archivedPosts) {
   }
 }
 const serialPage = read('dist/posts/74194-parallel-to-serial/index.html');
+const wienPage = read('dist/posts/wien-bridge-diode-stabilization/index.html');
+for (const marker of ['我的原答案', '疑似原图绘错', '考研标准答案', 'wien-bridge-diode-feedback.svg', 'F=1/3', 'A=3', '\\lvert AF\\rvert=1']) {
+  if (!wienPage.includes(marker)) throw Error('Wien bridge article missing ' + marker);
+}
+if (wienPage.includes('class="katex-error"')) throw Error('Wien bridge equation failed to render');
 for (const marker of ['74194-cascade.svg', '74194-timing.svg', '12.5%', 'SL SER', 'class="katex-display"']) {
   if (!serialPage.includes(marker)) throw Error('74194 article missing ' + marker);
 }
