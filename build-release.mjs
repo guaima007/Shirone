@@ -281,6 +281,7 @@ const archivedPosts = [
   ['combinational-logic', '74ls139-decoder-logic'],
   ['sequential-logic', '74ls161-counter-frequency-divider'],
   ['sequential-logic', 'mealy-moore-sequence-detector'],
+  ['sequential-logic', '74194-parallel-to-serial'],
   ['pulse-waveforms', 'schmitt-trigger-555-triangle-wave'],
   ['digital-to-analog', 'two-stage-weighted-resistor-dac'],
   ['digital-to-analog', 'weighted-current-dac'],
@@ -292,6 +293,14 @@ for (const [chapter, slug] of archivedPosts) {
     throw Error(`The article ${slug} is missing from its chapter ${chapter}`);
   }
 }
+const serialPage = read('dist/posts/74194-parallel-to-serial/index.html');
+for (const marker of ['74194-cascade.svg', '74194-timing.svg', '12.5%', 'SL SER', 'class="katex-display"']) {
+  if (!serialPage.includes(marker)) throw Error('74194 article missing ' + marker);
+}
+if (serialPage.includes('class="katex-error"') || (serialPage.match(/<table(?:\s|>)/g) ?? []).length < 2) {
+  throw Error('74194 function table, state table or math failed to render');
+}
+console.log('Verified 74194 chapter entry, figures, tables and equations.');
 const weightedCurrentPage = read('dist/posts/weighted-current-dac/index.html');
 for (const figure of ['weighted-current-dac-question.webp', 'weighted-current-dac-ladder.svg']) {
   if (!weightedCurrentPage.includes('/' + figureDirectory + '/' + figure)) {

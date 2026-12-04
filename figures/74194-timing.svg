@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="391" viewBox="0 0 1080 391" role="img" aria-labelledby="title desc">
+  <title id="title">置数、七次左移与下一次置数</title><desc id="desc">CP2 每八拍仅覆盖一个上升沿。第九沿两片寄存器载入下一组，OUT 输出 H，第十沿输出 A′。</desc>
+  <rect width="1080" height="391" rx="12" fill="#fbfaf7"/>
+  <g font-family="Arial, Microsoft YaHei, sans-serif">
+    <text x="22" y="40" font-size="16" fill="#505b70" text-anchor="start">上升沿</text>
+    <rect x="180" y="51" width="10" height="235" fill="#f7e7de" stroke="none" stroke-width="2"/>
+    <path d="M185 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="185" y="40" font-size="18" fill="#993f4b" text-anchor="middle" font-weight="bold">1</text>
+    <path d="M269 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="269" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">2</text>
+    <path d="M353 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="353" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">3</text>
+    <path d="M437 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="437" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">4</text>
+    <path d="M521 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="521" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">5</text>
+    <path d="M605 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="605" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">6</text>
+    <path d="M689 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="689" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">7</text>
+    <path d="M773 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="773" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">8</text>
+    <rect x="852" y="51" width="10" height="235" fill="#f7e7de" stroke="none" stroke-width="2"/>
+    <path d="M857 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="857" y="40" font-size="18" fill="#993f4b" text-anchor="middle" font-weight="bold">9</text>
+    <path d="M941 52 V289" stroke="#b5bcc4" stroke-dasharray="3 4"/>
+    <text x="941" y="40" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">10</text>
+    <text x="22" y="91" font-size="20" fill="#325e94" text-anchor="start" font-weight="bold">CP₁</text>
+    <text x="22" y="150" font-size="20" fill="#993f4b" text-anchor="start" font-weight="bold">CP₂</text>
+    <path d="M119 72 H143 V96 H185 V72 H227 V96 H269 V72 H311 V96 H353 V72 H395 V96 H437 V72 H479 V96 H521 V72 H563 V96 H605 V72 H647 V96 H689 V72 H731 V96 H773 V72 H815 V96 H857 V72 H899 V96 H941 V72 H983 V96 H1025" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M119 155 H122 V131 H206 V155 H794 V131 H878 V155 H1025" fill="none" stroke="#993f4b" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="22" y="209" font-size="19" fill="#24283d" text-anchor="start" font-weight="bold">左片 Q₀</text>
+    <path d="M119 203 L119 188 H180 L185 203 L180 218 H119 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="152" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">?</text>
+    <path d="M185 203 L190 188 H264 L269 203 L264 218 H190 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="227" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">A</text>
+    <path d="M269 203 L274 188 H348 L353 203 L348 218 H274 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="311" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">B</text>
+    <path d="M353 203 L358 188 H432 L437 203 L432 218 H358 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="395" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">C</text>
+    <path d="M437 203 L442 188 H516 L521 203 L516 218 H442 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="479" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">D</text>
+    <path d="M521 203 L526 188 H600 L605 203 L600 218 H526 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="563" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">E</text>
+    <path d="M605 203 L610 188 H684 L689 203 L684 218 H610 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="647" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">F</text>
+    <path d="M689 203 L694 188 H768 L773 203 L768 218 H694 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="731" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">G</text>
+    <path d="M773 203 L778 188 H852 L857 203 L852 218 H778 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="815" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">H</text>
+    <path d="M857 203 L862 188 H936 L941 203 L936 218 H862 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="899" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">A′</text>
+    <path d="M941 203 L946 188 H1020 L1025 203 L1020 218 H946 Z" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="983" y="209" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">B′</text>
+    <text x="22" y="270" font-size="19" fill="#14665e" text-anchor="start" font-weight="bold">OUT</text>
+    <path d="M119 264 L119 249 H180 L185 264 L180 279 H119 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="152" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">?</text>
+    <path d="M185 264 L190 249 H264 L269 264 L264 279 H190 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="227" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">?</text>
+    <path d="M269 264 L274 249 H348 L353 264 L348 279 H274 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="311" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">A</text>
+    <path d="M353 264 L358 249 H432 L437 264 L432 279 H358 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="395" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">B</text>
+    <path d="M437 264 L442 249 H516 L521 264 L516 279 H442 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="479" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">C</text>
+    <path d="M521 264 L526 249 H600 L605 264 L600 279 H526 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="563" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">D</text>
+    <path d="M605 264 L610 249 H684 L689 264 L684 279 H610 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="647" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">E</text>
+    <path d="M689 264 L694 249 H768 L773 264 L768 279 H694 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="731" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">F</text>
+    <path d="M773 264 L778 249 H852 L857 264 L852 279 H778 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="815" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">G</text>
+    <path d="M857 264 L862 249 H936 L941 264 L936 279 H862 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="899" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">H</text>
+    <path d="M941 264 L946 249 H1020 L1025 264 L1020 279 H946 Z" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="983" y="270" font-size="18" fill="#14665e" text-anchor="middle" font-weight="bold">A′</text>
+    <text x="185" y="319" font-size="16" fill="#993f4b" text-anchor="middle" font-weight="bold">置数</text>
+    <text x="521" y="319" font-size="17" fill="#505b70" text-anchor="middle">第 2～8 沿：左移七次</text>
+    <text x="857" y="319" font-size="16" fill="#993f4b" text-anchor="middle" font-weight="bold">再置数</text>
+    <text x="540" y="363" font-size="17" fill="#505b70" text-anchor="middle">第 9 沿前 Q₀ = H；沿后 Q₀ = A′，OUT = H。字母表示位值，? 表示启动时的未知值。</text>
+  </g>
+</svg>

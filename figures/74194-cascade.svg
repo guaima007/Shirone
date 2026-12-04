@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="375" viewBox="0 0 1080 375" role="img" aria-labelledby="title desc">
+  <title id="title">两片 74194 级联及末级 D 触发器</title><desc id="desc">右片 QA 接左片 DSL，左片 QA 接触发器 D。三者共用 CP1，两片 S0 分别接 CP2。</desc>
+  <rect width="1080" height="375" rx="12" fill="#fbfaf7"/>
+  <g font-family="Arial, Microsoft YaHei, sans-serif">
+  <g id="register-1">
+    <rect x="327" y="81" width="260" height="146" fill="#fff" stroke="#24283d" stroke-width="2"/>
+    <path d="M370 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="370" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN1</text>
+    <text x="370" y="106" font-size="16" fill="#505b70" text-anchor="middle">D0</text>
+    <path d="M428 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="428" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN2</text>
+    <text x="428" y="106" font-size="16" fill="#505b70" text-anchor="middle">D1</text>
+    <path d="M486 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="486" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN3</text>
+    <text x="486" y="106" font-size="16" fill="#505b70" text-anchor="middle">D2</text>
+    <path d="M544 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="544" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN4</text>
+    <text x="544" y="106" font-size="16" fill="#505b70" text-anchor="middle">D3</text>
+    <text x="457" y="147" font-size="22" fill="#24283d" text-anchor="middle" font-weight="bold">74194 · 左片</text>
+    <text x="337" y="177" font-size="17" fill="#14665e" text-anchor="start" font-weight="bold">Q₀</text>
+    <text x="577" y="177" font-size="17" fill="#14665e" text-anchor="end" font-weight="bold">DSL</text>
+    <text x="421" y="214" font-size="16" fill="#505b70" text-anchor="middle">S₁</text>
+    <path d="M421 227 V249" fill="none" stroke="#505b70" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="421" y="269" font-size="18" fill="#505b70" text-anchor="middle" font-weight="bold">1</text>
+    <text x="468" y="214" font-size="16" fill="#993f4b" text-anchor="middle">S₀</text>
+    <path d="M468 227 V249" fill="none" stroke="#993f4b" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="468" y="269" font-size="18" fill="#993f4b" text-anchor="middle" font-weight="bold">CP₂</text>
+    <text x="514" y="214" font-size="16" fill="#505b70" text-anchor="middle">/CLR</text>
+    <path d="M514 227 V249" fill="none" stroke="#505b70" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="514" y="269" font-size="18" fill="#505b70" text-anchor="middle" font-weight="bold">1</text>
+    <text x="563" y="214" font-size="16" fill="#505b70" text-anchor="middle">DSR</text>
+    <path d="M563 227 V249" fill="none" stroke="#505b70" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="563" y="269" font-size="18" fill="#505b70" text-anchor="middle" font-weight="bold">0</text>
+    <text x="365" y="208" font-size="16" fill="#325e94" text-anchor="middle">CLK</text>
+    <path d="M357 227 l8 -10 8 10" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M365 227 V300" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+  <g id="register-5">
+    <rect x="678" y="81" width="260" height="146" fill="#fff" stroke="#24283d" stroke-width="2"/>
+    <path d="M721 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="721" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN5</text>
+    <text x="721" y="106" font-size="16" fill="#505b70" text-anchor="middle">D0</text>
+    <path d="M779 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="779" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN6</text>
+    <text x="779" y="106" font-size="16" fill="#505b70" text-anchor="middle">D1</text>
+    <path d="M837 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="837" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN7</text>
+    <text x="837" y="106" font-size="16" fill="#505b70" text-anchor="middle">D2</text>
+    <path d="M895 56 V81" fill="none" stroke="#24283d" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="895" y="46" font-size="18" fill="#24283d" text-anchor="middle" font-weight="bold">IN8</text>
+    <text x="895" y="106" font-size="16" fill="#505b70" text-anchor="middle">D3</text>
+    <text x="808" y="147" font-size="22" fill="#24283d" text-anchor="middle" font-weight="bold">74194 · 右片</text>
+    <text x="688" y="177" font-size="17" fill="#14665e" text-anchor="start" font-weight="bold">Q₀</text>
+    <text x="928" y="177" font-size="17" fill="#14665e" text-anchor="end" font-weight="bold">DSL</text>
+    <text x="772" y="214" font-size="16" fill="#505b70" text-anchor="middle">S₁</text>
+    <path d="M772 227 V249" fill="none" stroke="#505b70" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="772" y="269" font-size="18" fill="#505b70" text-anchor="middle" font-weight="bold">1</text>
+    <text x="819" y="214" font-size="16" fill="#993f4b" text-anchor="middle">S₀</text>
+    <path d="M819 227 V249" fill="none" stroke="#993f4b" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="819" y="269" font-size="18" fill="#993f4b" text-anchor="middle" font-weight="bold">CP₂</text>
+    <text x="865" y="214" font-size="16" fill="#505b70" text-anchor="middle">/CLR</text>
+    <path d="M865 227 V249" fill="none" stroke="#505b70" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="865" y="269" font-size="18" fill="#505b70" text-anchor="middle" font-weight="bold">1</text>
+    <text x="914" y="214" font-size="16" fill="#505b70" text-anchor="middle">DSR</text>
+    <path d="M914 227 V249" fill="none" stroke="#505b70" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="914" y="269" font-size="18" fill="#505b70" text-anchor="middle" font-weight="bold">0</text>
+    <text x="716" y="208" font-size="16" fill="#325e94" text-anchor="middle">CLK</text>
+    <path d="M708 227 l8 -10 8 10" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M716 227 V300" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+  <g id="output-flip-flop">
+    <rect x="115" y="116" width="126" height="111" fill="#fff" stroke="#24283d" stroke-width="2"/>
+    <text x="178" y="148" font-size="20" fill="#24283d" text-anchor="middle" font-weight="bold">D 触发器</text>
+    <text x="126" y="177" font-size="18" fill="#14665e" text-anchor="start" font-weight="bold">Q</text>
+    <text x="230" y="177" font-size="18" fill="#14665e" text-anchor="end" font-weight="bold">D</text>
+    <text x="177" y="208" font-size="16" fill="#325e94" text-anchor="middle">CLK</text>
+    <path d="M169 227 l8 -10 8 10" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M177 227 V300" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+  </g>
+  <g id="serial-data">
+    <path d="M52 172 H115" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M62 167 l-8 5 8 5" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M241 172 H327" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M251 167 l-8 5 8 5" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M587 172 H678" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M597 167 l-8 5 8 5" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M938 172 H1003" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M948 167 l-8 5 8 5" fill="none" stroke="#14665e" stroke-width="2.2" stroke-linejoin="round" />
+    <text x="47" y="178" font-size="18" fill="#14665e" text-anchor="end" font-weight="bold">OUT</text>
+    <text x="1012" y="178" font-size="19" fill="#14665e" text-anchor="start" font-weight="bold">0</text>
+  </g>
+  <g id="common-clock">
+    <path d="M95 300 H716" fill="none" stroke="#325e94" stroke-width="2.2" stroke-linejoin="round" />
+    <circle cx="177" cy="300" r="3.7" fill="#325e94"/>
+    <circle cx="365" cy="300" r="3.7" fill="#325e94"/>
+    <text x="83" y="306" font-size="21" fill="#325e94" text-anchor="end" font-weight="bold">CP₁</text>
+  </g>
+    <text x="540" y="349" font-size="17" fill="#505b70" text-anchor="middle">同名端相连：两片 S₀ 共接 CP₂。 /CLR 为低有效清零端，工作时接 1。</text>
+  </g>
+</svg>
